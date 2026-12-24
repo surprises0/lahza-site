@@ -386,8 +386,8 @@ html[data-theme="dark"] .final-cta{
   .gift-glow{animation:none;opacity:.8}
   .design-card{transition:box-shadow .3s var(--ease)}
 }</style>
-<link rel="stylesheet" href="assets/css/site.css?v=20261224-backend1" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="assets/css/site.css?v=20261224-backend1"></noscript>
+<link rel="stylesheet" href="assets/css/site.css?v=20261224-fix6" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="assets/css/site.css?v=20261224-fix6"></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23541C35%22%2F%3E%3Cpath%20d%3D%22M16%2042%20V22%20l16%2011%2016-11%20v20%22%20fill%3D%22none%22%20stroke%3D%22%23DCC79B%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2241%22%20r%3D%224%22%20fill%3D%22%23DCC79B%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23541C35%22%2F%3E%3Cpath%20d%3D%22M16%2042%20V22%20l16%2011%2016-11%20v20%22%20fill%3D%22none%22%20stroke%3D%22%23DCC79B%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2241%22%20r%3D%224%22%20fill%3D%22%23DCC79B%22%2F%3E%3C%2Fsvg%3E">
 <script>
@@ -1092,7 +1092,7 @@ html[data-theme="dark"] .final-cta{
       <header class="section-head reveal">
         <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> صانع المفاجآت</p>
         <h2>خمس خطوات، وتكون مفاجأتك جاهزة</h2>
-        <p class="section-sub">اختار المناسبة وشكل التجربة، اكتب اللي جواك، شوف المعاينة، وبعدها ابعتلنا الطلب على واتساب. بياناتك بتفضل في المتصفح بتاعك، مش بتتحفظ على أي سيرفر.</p>
+        <p class="section-sub">اختار المناسبة وشكل التجربة، اكتب اللي جواك، شوف المعاينة، وبعدها ابعتلنا الطلب على واتساب. لما تعمل لينك الهدية، بياناتها وصورها بتترفع وتتحفظ في قاعدة بيانات D1، واللينك بيحتوي على معرّف عشوائي بس.</p>
       </header>
 
       <div class="builder-shell reveal" id="builderApp">
@@ -1190,13 +1190,13 @@ html[data-theme="dark"] .final-cta{
               </div>
             </div>
             <div class="field">
-              <label for="photos">صور <span class="optional">(اختياري — حتى ٦ صور، ٥ ميجابايت للصورة)</span></label>
+              <label for="photos">صور <span class="optional">(اختياري — حتى ٦ صور، ١.٩ ميجابايت للصورة)</span></label>
               <div class="file-field">
                 <input id="photos" name="photos" type="file" accept="image/*" multiple class="visually-hidden">
                 <label class="file-btn" for="photos">اختار صور</label>
                 <span class="file-count" id="fileCount">مفيش صور مختارة</span>
               </div>
-              <p class="field-hint">الصور بتظهر في المعاينة على جهازك بس. اختار حتى ٦ صور، حجم كل صورة ٥ ميجابايت أو أقل. تقدر تحذف أي صورة قبل الإرسال. الصور مش بترتفع تلقائيًا؛ ابعتها في محادثة واتساب بعد فتح الطلب.</p>
+              <p class="field-hint">الصور بتظهر في المعاينة الأول، ولما تعمل لينك الهدية أو تبعت الطلب بتترفع وتتحفظ في قاعدة بيانات D1. اختار حتى ٦ صور، حجم كل صورة ١.٩ ميجابايت أو أقل.</p>
               <div class="photo-thumbs" id="photoThumbs" aria-live="polite"></div>
             </div>
             <p class="field-error" data-error-for="details" role="alert"></p>
@@ -1248,7 +1248,7 @@ html[data-theme="dark"] .final-cta{
               <button class="btn btn-primary btn-block" type="button" id="whatsappBtn">ابعت الطلب على واتساب</button>
               <button class="btn btn-ghost btn-block" type="button" id="copyOrderBtn">انسخ ملخص الطلب</button>
               <p class="order-note" id="orderNote" role="status"></p>
-              <p class="order-disclaimer">الصفحة دي مش بتحفظ طلبك على سيرفر، ومفيش دفع أونلاين. الملخص بيتبعت على واتساب، والسعر والتأكيد بنظبطهم في المحادثة.</p>
+              <p class="order-disclaimer">طلبك بيتحفظ في قاعدة بيانات D1 برقم طلب فريد، وبيتبعت الملخص على واتساب. مفيش دفع أونلاين، والسعر والتأكيد بنظبطهم في المحادثة.</p>
             </div>
           </fieldset>
 
@@ -1404,7 +1404,7 @@ html[data-theme="dark"] .final-cta{
       <ol class="how-steps" role="list">
         <li class="how-step reveal"><span class="how-num">١</span><h3>اختار المناسبة</h3><p>عيد ميلاد، حب، ذكرى، اعتذار، تخرج، صداقة، أو من غير مناسبة خالص.</p></li>
         <li class="how-step reveal"><span class="how-num">٢</span><h3>اختار شكل التجربة</h3><p>ظرف، صندوق، رسالة، ألبوم ذكريات، تايم لاين، أو QR.</p></li>
-        <li class="how-step reveal"><span class="how-num">٣</span><h3>ابعت التفاصيل والصور</h3><p>الأسماء والرسالة والصور والتاريخ. ابعتهم في خطوة الطلب على واتساب.</p></li>
+        <li class="how-step reveal"><span class="how-num">٣</span><h3>ابعت التفاصيل والصور</h3><p>الأسماء والرسالة والصور والتاريخ في صانع المفاجآت، وبيتحفظوا في قاعدة بيانات D1.</p></li>
         <li class="how-step reveal"><span class="how-num">٤</span><h3>راجع التصميم</h3><p>بنبعتلك شكل التجربة قبل النشر، وتقدر تطلب تعديل لحد ما توصل للشكل اللي في دماغك.</p></li>
         <li class="how-step reveal"><span class="how-num">٥</span><h3>استلم لينك المفاجأة أو QR</h3><p>بعد ما تأكد الطلب، بتستلم لينك التجربة أو كود QR جاهز تهديه.</p></li>
       </ol>
@@ -1512,7 +1512,7 @@ html[data-theme="dark"] .final-cta{
         </div>
         <div class="faq-item reveal">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">أقدر أضيف صوري ورسائلي؟<span class="faq-icon" aria-hidden="true"></span></button></h3>
-          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden><p>أيوه. الصور والرسالة جزء أساسي. بتبعتهم مع الطلب على واتساب، وبنستخدمهم في التجربة بس. الصفحة دي مش بترفع صور على أي سيرفر.</p></div>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden><p>أيوه. الصور والرسالة جزء أساسي. بترفعهم من صانع المفاجآت وبيتحفظوا في قاعدة بيانات D1، وبنستخدمهم في التجربة بس.</p></div>
         </div>
         <div class="faq-item reveal">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">التصميم بيتعمل مخصوص؟<span class="faq-icon" aria-hidden="true"></span></button></h3>
@@ -1601,14 +1601,14 @@ html[data-theme="dark"] .final-cta{
     </nav>
     <div class="footer-col footer-contact">
       <h3>كلّمنا</h3>
-      <p id="footerContact">بيانات التواصل هتظهر هنا أول ما تتضاف في الإعدادات.</p>
+      <p id="footerContact">واتساب: <a href="https://wa.me/201276845311" target="_blank" rel="noopener" dir="ltr">01276845311</a></p>
       <a class="footer-wa" id="footerWhatsapp" href="#builder">اطلب على واتساب</a>
       <div class="footer-social" id="footerSocial"></div>
     </div>
   </div>
   <div class="wrap footer-bottom">
     <p>© <span id="year">2026</span> LAHZA | لحظة. كل الحقوق محفوظة.</p>
-    <p class="footer-fine">الصفحة دي موقع تعريفي وتجريبي. السعر والتقييمات وبيانات التواصل بتتضاف من الإعدادات، ومفيش أرقام أو رأي من عندنا.</p>
+    <p class="footer-fine">هدايا رقمية تفاعلية. كلّمنا واتساب على 01276845311.</p>
   </div>
 </footer>
 
@@ -1649,6 +1649,6 @@ html[data-theme="dark"] .final-cta{
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/js/site.js?v=20261224-backend1" defer></script>
+<script src="assets/js/site.js?v=20261224-fix6" defer></script>
 </body>
 </html>
