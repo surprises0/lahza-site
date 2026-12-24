@@ -91,6 +91,7 @@ export async function onRequest(context) {
     if (giftDelete && request.method === "DELETE") {
       const giftId = giftDelete[1];
       if (!(await requireOwner(request, env, giftId))) return json({ error: "UNAUTHORIZED" }, 401, cors);
+      await env.DB.prepare("DELETE FROM orders WHERE gift_id = ?").bind(giftId).run();
       await env.DB.prepare("DELETE FROM gifts WHERE id = ?").bind(giftId).run();
       return json({ deleted: true }, 200, cors);
     }
