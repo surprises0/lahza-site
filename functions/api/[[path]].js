@@ -117,7 +117,7 @@ export async function onRequest(context) {
         if (!valid) return json({ error: "FILE_SIGNATURE_MISMATCH" }, 400, cors);
         const mediaId = randomToken(15), key = `${giftId}/${mediaId}`;
         await env.DB.prepare("INSERT INTO gift_media (id, gift_id, object_key, mime_type, byte_size, sort_order, created_at, data) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
-          .bind(mediaId, giftId, key, file.type, file.size, (existing?.count || 0) + i, new Date().toISOString(), new Uint8Array(buffer)).run();
+          .bind(mediaId, giftId, key, file.type, file.size, (existing?.count || 0) + i, new Date().toISOString(), buffer).run();
         added.push({ id: mediaId, url: `/api/media/${mediaId}` });
       }
       return json({ uploaded: added }, 201, cors);
