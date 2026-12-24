@@ -279,7 +279,7 @@
       ['اسم المرسل', state.senderName || '—'],
       ['تاريخ المناسبة', state.date ? formatDate(state.date) : 'مش محدد'],
       ['طابع التصميم', toneLabels[state.tone] || state.tone],
-      ['الصور', state.photos.length ? (state.photos.length + ' صورة — هتتبعت على واتساب') : 'مفيش صور مضافة'],
+      ['الصور', state.photos.length ? (state.photos.length + ' صورة — هتترفع وتتحفظ في قاعدة بيانات D1') : 'مفيش صور مضافة'],
       ['الرسالة', state.message || '—']
     ];
     box.innerHTML = '';
@@ -295,7 +295,7 @@
     if (note) note.textContent = '';
   }
 
-  function buildMessage() {
+  function buildMessage(orderCode, giftUrl) {
     readFields();
     var lines = [];
     lines.push(T(CFG.orderGreeting || 'مرحبًا LAHZA'));
@@ -312,7 +312,9 @@
     lines.push(T('الرسالة:'));
     lines.push(state.message || '—');
     lines.push('');
-    lines.push(T('تفاصيل إضافية: ') + (state.photos.length ? (T('عندي ') + num(state.photos.length) + T(' صورة هبعتهم هنا.')) : T('مفيش صور، هبعت التفاصيل هنا.')));
+    lines.push(T('تفاصيل إضافية: ') + (state.photos.length ? (num(state.photos.length) + T(' صورة اترفعت واتحفظت في قاعدة بيانات D1.')) : T('مفيش صور مضافة.')));
+    if (orderCode) { lines.push(''); lines.push('رقم الطلب: ' + orderCode); }
+    if (giftUrl) lines.push('لينك الهدية: ' + giftUrl);
     lines.push('');
     lines.push(T(CFG.orderClosing || 'ممكن أعرف التفاصيل والتكلفة؟'));
     return lines.join('\n');
@@ -427,61 +429,60 @@
     });
   }
 
+  /* ---------------- real gift + order in D1 ---------------- */
+  var savedGift = null;
+  function ensureGiftAndOrder() {
+    readFields();
+    if (savedGift) return Promise.resolve(savedGift);
+    var data = { to: state.personName, from: state.senderName, msg: state.message, exp: state.experience, tone: state.tone, occ: state.occasion, date: state.date, since: state.togetherSince };
+    if (state.openAt) { var od = new Date(state.openAt); if (!isNaN(od.getTime())) data.at = od.toISOString(); }
+    return fetch('/api/gifts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error('API'); return r.json(); })
+      .then(function (result) {
+        var done = Promise.resolve();
+        if (state.photos.length) {
+          var fd = new FormData();
+          state.photos.forEach(function (photo) { fd.append('files', photo.file, photo.name); });
+          done = fetch('/api/gifts/' + encodeURIComponent(result.id) + '/media', { method: 'POST', headers: { 'Authorization': 'Bearer ' + result.ownerToken }, body: fd })
+            .then(function (r) { if (!r.ok) throw new Error('UPLOAD'); });
+        }
+        return done.then(function () {
+          return fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ giftId: result.id, contact: state.senderName }) })
+            .then(function (r) { if (!r.ok) throw new Error('ORDER'); return r.json(); })
+            .then(function (order) {
+              savedGift = { id: result.id, url: result.url, orderCode: order.code || order.id };
+              return savedGift;
+            });
+        }).catch(function (err) {
+          fetch('/api/gifts/' + encodeURIComponent(result.id), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + result.ownerToken } }).catch(function () {});
+          throw err;
+        });
+      });
+  }
+  function showGiftLink(saved) {
+    var field = $('#giftLinkField'), openA = $('#openGiftLink'), out = $('#giftLinkOut');
+    if (field) field.value = saved.url;
+    if (openA) openA.href = saved.url;
+    if (out) out.hidden = false;
+  }
+
   var waBtn = $('#whatsappBtn');
   if (waBtn) waBtn.addEventListener('click', function () {
-    var text = buildMessage();
-    var number = (CFG.whatsappNumber || '').replace(/[^0-9]/g, '');
+    var number = (CFG.whatsappNumber || '201276845311').replace(/[^0-9]/g, '');
     var note = $('#orderNote');
-    if (!number) {
-      copyText(text).then(function () {
-        if (note) note.textContent = CFG.missingNumberMessage || 'رقم واتساب لسه مش متضاف. ملخص الطلب اتنسخ، ابعته لنا على أي حاجة توصلنا.';
-        window.LAHZA_TOAST('ملخص الطلب اتنسخ. الصقه في أي محادثة.');
-      }).catch(function () {
-        if (note) note.textContent = (CFG.missingNumberMessage || 'رقم واتساب لسه مش متضاف.') + ' انسخ الملخص من الزر اللي تحت.';
-      });
-      return;
-    }
-    var url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
-    var savedLink = $('#giftLinkField');
-    if (savedLink && savedLink.value) {
-      try {
-        var giftId = new URL(savedLink.value, location.href).searchParams.get('id');
-        if (giftId) fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ giftId: giftId }) }).catch(function () {});
-      } catch (e) { /* WhatsApp order remains available if order logging is unavailable. */ }
-    }
-    window.open(url, '_blank', 'noopener');
-    if (note) note.textContent = 'فتحنا واتساب برسالة الطلب جاهزة. ابعت الرسالة وهنرد عليك بالتفاصيل والسعر.';
+    waBtn.disabled = true;
+    if (note) note.textContent = 'بنحفظ الهدية والصور في قاعدة بيانات D1 ونجهز رقم الطلب…';
+    ensureGiftAndOrder().then(function (saved) {
+      showGiftLink(saved);
+      var text = buildMessage(saved.orderCode, saved.url);
+      window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      if (note) note.textContent = 'طلبك اتحفظ برقم ' + saved.orderCode + ' وفتحنا واتساب بالرسالة جاهزة. ابعتها وهنرد عليك بالتفاصيل والسعر.';
+    }).catch(function () {
+      if (note) note.textContent = 'حصلت مشكلة في حفظ الهدية على السيرفر. جرّب تاني، ولو استمرت كلّمنا واتساب على 01276845311.';
+    }).finally(function () { waBtn.disabled = false; });
   });
 
-  /* ---------------- gift link ---------------- */
-  function b64url(str) {
-    var bytes = new TextEncoder().encode(str);
-    var bin = '';
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-
-  function buildGiftUrl() {
-    readFields();
-    var data = {
-      v: 1,
-      to: state.personName,
-      from: state.senderName,
-      msg: state.message,
-      exp: state.experience,
-      tone: state.tone,
-      occ: state.occasion
-    };
-    if (state.date) data.date = state.date;
-    if (state.openAt) {
-      var d = new Date(state.openAt);
-      if (!isNaN(d.getTime())) data.at = d.toISOString();
-    }
-    if (state.togetherSince) data.since = state.togetherSince;
-    var base = location.href.replace(/[^\/]*$/, '');
-    return base + 'gift.html#d=' + encodeURIComponent(b64url(JSON.stringify(data)));
-  }
-
+  /* ---------------- gift link: random id only, data in D1 ---------------- */
   var makeLink = $('#makeGiftLink');
   if (makeLink) makeLink.addEventListener('click', function () {
     readFields();
@@ -490,46 +491,15 @@
       if (note) note.textContent = 'اكتب اسم الشخص والرسالة الأول، وبعدها اعمل اللينك.';
       return;
     }
-    var out = $('#giftLinkOut');
-    var field = $('#giftLinkField');
-    var openA = $('#openGiftLink');
-    var data = { to: state.personName, from: state.senderName, msg: state.message, exp: state.experience, tone: state.tone, occ: state.occasion, date: state.date, since: state.togetherSince };
-    if (state.openAt) { var openDate = new Date(state.openAt); if (!isNaN(openDate.getTime())) data.at = openDate.toISOString(); }
-    if (note) note.textContent = 'بنحفظ الهدية ونجهز الرابط…';
-    if (makeLink) makeLink.disabled = true;
-    fetch('/api/gifts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (response) { if (!response.ok) throw new Error('API_UNAVAILABLE'); return response.json(); })
-      .then(function (result) {
-        window.LAHZA_PENDING_GIFT = { id: result.id, ownerToken: result.ownerToken };
-        var uploads = [];
-        if (state.photos.length && result.ownerToken) {
-          var fd = new FormData(); state.photos.forEach(function (photo) { fd.append('files', photo.file, photo.name); });
-          uploads.push(fetch('/api/gifts/' + encodeURIComponent(result.id) + '/media', { method: 'POST', headers: { 'Authorization': 'Bearer ' + result.ownerToken }, body: fd }).then(function (r) { if (!r.ok) throw new Error('UPLOAD_FAILED'); }));
-        }
-        return Promise.all(uploads).then(function () { return result; });
-      })
-      .then(function (result) {
-        if (field) field.value = result.url;
-        if (openA) openA.href = result.url;
-        if (out) out.hidden = false;
-        window.LAHZA_PENDING_GIFT = null;
-        if (note) note.textContent = 'اتحفظت الهدية والصور، والرابط الدائم جاهز للمشاركة.';
-        if (window.LAHZA_TOAST) window.LAHZA_TOAST('تم حفظ الهدية بنجاح.');
-      })
-      .catch(function () {
-        var pending = window.LAHZA_PENDING_GIFT;
-        if (pending) {
-          fetch('/api/gifts/' + encodeURIComponent(pending.id), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + pending.ownerToken } }).catch(function () {});
-          window.LAHZA_PENDING_GIFT = null;
-        }
-        var url = buildGiftUrl();
-        if (field) field.value = url;
-        if (openA) openA.href = url;
-        if (out) out.hidden = false;
-        if (note) note.textContent = 'الخادم غير متصل حاليًا؛ ده رابط معاينة محلي لا يحفظ الصور أو الهدية على السيرفر.';
-        if (window.LAHZA_TOAST) window.LAHZA_TOAST('تم إنشاء رابط معاينة مؤقت.');
-      })
-      .finally(function () { if (makeLink) makeLink.disabled = false; });
+    if (note) note.textContent = 'بنحفظ الهدية والصور في قاعدة بيانات D1 ونجهز الرابط…';
+    makeLink.disabled = true;
+    ensureGiftAndOrder().then(function (saved) {
+      showGiftLink(saved);
+      if (note) note.textContent = 'اتحفظت الهدية والصور في قاعدة بيانات D1. رقم الطلب: ' + saved.orderCode + ' — والرابط فيه معرّف عشوائي بس.';
+      if (window.LAHZA_TOAST) window.LAHZA_TOAST('تم حفظ الهدية بنجاح.');
+    }).catch(function () {
+      if (note) note.textContent = 'حصلت مشكلة في حفظ الهدية على السيرفر. جرّب تاني، ولو استمرت كلّمنا واتساب على 01276845311.';
+    }).finally(function () { makeLink.disabled = false; });
   });
 
   var copyLink = $('#copyGiftLink');

@@ -140,7 +140,7 @@
       ['اسم المرسل', state.senderName || '—'],
       ['تاريخ المناسبة', state.date ? formatDate(state.date) : 'مش محدد'],
       ['طابع التصميم', toneLabels[state.tone] || state.tone],
-      ['الصور', state.photos.length ? (state.photos.length + ' صورة — هتتبعت على واتساب') : 'مفيش صور مضافة'],
+      ['الصور', state.photos.length ? (state.photos.length + ' صورة — هتترفع وتتحفظ في قاعدة بيانات D1') : 'مفيش صور مضافة'],
       ['الرسالة', state.message || '—']
     ];
     box.innerHTML = '';
@@ -204,7 +204,7 @@
     state.photos = [];
     var files = Array.prototype.slice.call(photoInput.files || []).slice(0, 6);
     files.forEach(function (file) {
-      state.photos.push({ name: file.name, url: URL.createObjectURL(file) });
+      state.photos.push({ name: file.name, file: file, url: URL.createObjectURL(file) });
     });
     var thumbs = $('#photoThumbs');
     if (thumbs) {
@@ -264,35 +264,7 @@
     if (note) note.textContent = 'فتحنا واتساب برسالة الطلب جاهزة. ابعت الرسالة وهنرد عليك بالتفاصيل والسعر.';
   });
 
-  /* ---------------- gift link ---------------- */
-  function b64url(str) {
-    var bytes = new TextEncoder().encode(str);
-    var bin = '';
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-
-  function buildGiftUrl() {
-    readFields();
-    var data = {
-      v: 1,
-      to: state.personName,
-      from: state.senderName,
-      msg: state.message,
-      exp: state.experience,
-      tone: state.tone,
-      occ: state.occasion
-    };
-    if (state.date) data.date = state.date;
-    if (state.openAt) {
-      var d = new Date(state.openAt);
-      if (!isNaN(d.getTime())) data.at = d.toISOString();
-    }
-    if (state.togetherSince) data.since = state.togetherSince;
-    var base = location.href.replace(/[^\/]*$/, '');
-    return base + 'gift.html#d=' + encodeURIComponent(b64url(JSON.stringify(data)));
-  }
-
+  /* ---------------- gift link: real D1 record, random id only ---------------- */
   var makeLink = $('#makeGiftLink');
   if (makeLink) makeLink.addEventListener('click', function () {
     readFields();
@@ -301,15 +273,32 @@
       if (note) note.textContent = 'اكتب اسم الشخص والرسالة الأول، وبعدها اعمل اللينك.';
       return;
     }
-    var url = buildGiftUrl();
-    var out = $('#giftLinkOut');
-    var field = $('#giftLinkField');
-    var openA = $('#openGiftLink');
-    if (field) field.value = url;
-    if (openA) openA.href = url;
-    if (out) out.hidden = false;
-    if (note) note.textContent = 'اللينك جاهز. ابعته لصاحب الهدية.';
-    if (window.LAHZA_TOAST) window.LAHZA_TOAST('لينك الهدية جاهز.');
+    makeLink.disabled = true;
+    if (note) note.textContent = 'بنحفظ الهدية والصور في قاعدة بيانات D1 ونجهز الرابط…';
+    var data = { to: state.personName, from: state.senderName, msg: state.message, exp: state.experience, tone: state.tone, occ: state.occasion, date: state.date, since: state.togetherSince };
+    fetch('/api/gifts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error('API'); return r.json(); })
+      .then(function (result) {
+        var done = Promise.resolve();
+        if (state.photos.length) {
+          var fd = new FormData();
+          state.photos.forEach(function (photo) { fd.append('files', photo.file, photo.name); });
+          done = fetch('/api/gifts/' + encodeURIComponent(result.id) + '/media', { method: 'POST', headers: { 'Authorization': 'Bearer ' + result.ownerToken }, body: fd })
+            .then(function (r) { if (!r.ok) throw new Error('UPLOAD'); });
+        }
+        return done.then(function () { return result; });
+      })
+      .then(function (result) {
+        var field = $('#giftLinkField'), openA = $('#openGiftLink'), out = $('#giftLinkOut');
+        if (field) field.value = result.url;
+        if (openA) openA.href = result.url;
+        if (out) out.hidden = false;
+        if (note) note.textContent = 'اتحفظت الهدية والصور في قاعدة بيانات D1، والرابط فيه معرّف عشوائي بس.';
+      })
+      .catch(function () {
+        if (note) note.textContent = 'حصلت مشكلة في حفظ الهدية على السيرفر. جرّب تاني.';
+      })
+      .finally(function () { makeLink.disabled = false; });
   });
 
   var copyLink = $('#copyGiftLink');

@@ -44,23 +44,7 @@
     }
   }[lang];
 
-  /* ---------------- decode the gift from the URL ---------------- */
-  function decode(str) {
-    try {
-      var b64 = str.replace(/-/g, '+').replace(/_/g, '/');
-      while (b64.length % 4) b64 += '=';
-      var bin = atob(b64);
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return JSON.parse(new TextDecoder().decode(bytes));
-    } catch (e) { return null; }
-  }
-  function payload() {
-    var h = location.hash || '';
-    var m = h.match(/[#&]d=([^&]+)/);
-    if (!m) return null;
-    return decode(decodeURIComponent(m[1]));
-  }
+  /* Gift data loads from D1 by random id only (?id=); no personal data in the URL. */
 
   function applyStrings() {
     var set = function (id, text) { var el = $(id); if (el && text) el.textContent = text; };
@@ -238,6 +222,6 @@
       .then(function (result) { initializeGift(result.gift, result.media || []); })
       .catch(function () { initializeGift(null, []); });
   } else {
-    initializeGift(payload(), []);
+    initializeGift(null, []);
   }
 })();
