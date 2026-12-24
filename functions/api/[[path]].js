@@ -140,7 +140,7 @@ export async function onRequest(context) {
       return json({ orders: rows.results || [] }, 200, cors);
     }
 
-    const adminOrderMatch = path.match(/^admin\/orders\/([A-Za-z0-9_-]{12,40})$/);
+    const adminOrderMatch = path.match(/^admin\/orders\/([A-Za-z0-9_-]{6,40})$/);
     if (adminOrderMatch && request.method === "PATCH") {
       if (!(await requireAdmin(request, env))) return json({ error: "UNAUTHORIZED" }, 401, cors);
       const input = await readJson(request);
@@ -156,10 +156,20 @@ export async function onRequest(context) {
       if (!(await rateLimit(env.DB, `order:${getClientKey(request)}`, 10, 3600))) return json({ error: "RATE_LIMITED" }, 429, cors);
       const input = await readJson(request), giftId = cleanText(input.giftId, 40);
       if (!giftId || !(await env.DB.prepare("SELECT id FROM gifts WHERE id = ? AND status = 'active'").bind(giftId).first())) return json({ error: "GIFT_NOT_FOUND" }, 404, cors);
-      const id = randomToken(12), now = new Date().toISOString();
-      await env.DB.prepare("INSERT INTO orders (id, gift_id, customer_contact, status, currency, created_at, updated_at) VALUES (?, ?, ?, 'new', 'EGP', ?, ?)")
-        .bind(id, giftId, cleanText(input.contact, 120), now, now).run();
-      return json({ id, status: "new", currency: "EGP" }, 201, cors);
+      const now = new Date().toISOString();
+      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let id = "";
+      for (let attempt = 0; attempt < 8 && !id; attempt++) {
+        const bytes = new Uint8Array(6); crypto.getRandomValues(bytes);
+        const code = "LZ-" + [...bytes].map(b => alphabet[b % alphabet.length]).join("");
+        try {
+          await env.DB.prepare("INSERT INTO orders (id, gift_id, customer_contact, status, currency, created_at, updated_at) VALUES (?, ?, ?, 'new', 'EGP', ?, ?)")
+            .bind(code, giftId, cleanText(input.contact, 120), now, now).run();
+          id = code;
+        } catch (e) { if (!/UNIQUE|PRIMARY KEY/i.test(String(e && e.message))) throw e; }
+      }
+      if (!id) return json({ error: "ORDER_CODE_FAILED" }, 500, cors);
+      return json({ id, code: id, status: "new", currency: "EGP" }, 201, cors);
     }
 
     if (path === "payments/checkout" && request.method === "POST") {
