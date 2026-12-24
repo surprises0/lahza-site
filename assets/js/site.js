@@ -1968,7 +1968,7 @@ window.LAHZA_CONFIG = {
 
 /* ==== late chunk loader ==== */
 (function () {
-  var LATE = 'assets/js/site-late.js?v=20261224-fix6';
+  var LATE = 'assets/js/site-late.js?v=20261224-fix7';
   var started = false;
   function go() {
     if (started) return; started = true;

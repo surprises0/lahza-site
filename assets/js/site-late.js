@@ -447,7 +447,7 @@
             .then(function (r) { if (!r.ok) throw new Error('UPLOAD'); });
         }
         return done.then(function () {
-          return fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ giftId: result.id, contact: state.senderName }) })
+          return fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + result.ownerToken }, body: JSON.stringify({ giftId: result.id, contact: state.senderName }) })
             .then(function (r) { if (!r.ok) throw new Error('ORDER'); return r.json(); })
             .then(function (order) {
               savedGift = { id: result.id, url: result.url, orderCode: order.code || order.id };
