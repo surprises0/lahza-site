@@ -1848,7 +1848,7 @@ window.LAHZA_CONFIG = {
       entries.forEach(function (en) {
         if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target);
       });
-      kick();
+      if (window.LAHZA_SCROLL) window.LAHZA_SCROLL.kick();
     }, { rootMargin: '120px 0px' });
     posters.forEach(function (p) { io.observe(p); });
 
