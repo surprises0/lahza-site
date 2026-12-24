@@ -1,0 +1,1 @@
+ALTER TABLE gift_media ADD COLUMN data BLOB;
