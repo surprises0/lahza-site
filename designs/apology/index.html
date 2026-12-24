@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EF">
+<meta name="color-scheme" content="light">
+<title>اعتذار</title>
+<!--
+  صفحة اعتذار — لحظة LAHZA
+  عدّل الاسم والتاريخ وكلام الاعتذار من أول <script> تحت.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#F7F4EF; --bg2:#EDEFF2; --card:#FFFFFF;
+    --ink:#26333B; --muted:#5F6E78; --coral:#B84A55; --coral-deep:#8E2F3B;
+    --gold:#B9832F; --gold-soft:#F3E3C6;
+    --line:rgba(38,51,59,.12); color-scheme:light;
+  }
+  html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+  body{
+    margin:0;overflow-x:hidden;color:var(--ink);line-height:1.95;font-size:16.5px;
+    font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%,rgba(184,74,85,.09),transparent 45%),
+      radial-gradient(circle at 85% 30%,rgba(120,140,160,.12),transparent 50%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100dvh;
+  }
+  img{max-width:100%}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+  h1,h2,.big,.sign b{font-family:"El Messiri",serif}
+
+  /* ---------- أيقونات وفواصل ---------- */
+  .icon{width:30px;height:30px;flex:none}
+  .divider{display:flex;align-items:center;justify-content:center;gap:.8rem;padding:1.7rem 0 0}
+  .divider::before,.divider::after{content:"";height:1px;width:64px;
+    background:linear-gradient(90deg,transparent,rgba(185,131,47,.55))}
+  .divider::after{background:linear-gradient(90deg,rgba(185,131,47,.55),transparent)}
+
+  /* ---------- الغلاف ---------- */
+  #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1.25rem;
+    background:radial-gradient(circle at 50% 32%,#FFFCF8,#EEE7E1 72%);transition:opacity .7s,visibility .7s}
+  #gate.opened{opacity:0;visibility:hidden;pointer-events:none}
+  .gate-card{width:min(100%,370px);text-align:center;background:rgba(255,255,255,.72);border:1px solid var(--line);
+    border-radius:24px;padding:2rem 1.4rem 1.8rem;box-shadow:0 26px 50px -26px rgba(38,51,59,.35)}
+  .gate-card img{width:96px;display:block;margin:0 auto .6rem;animation:beat 2.6s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}45%{transform:scale(1.045)}}
+  .gate-kicker{font-size:13px;font-weight:600;color:var(--gold);margin:0 0 .4rem}
+  .gate-card h2{font-weight:700;font-size:clamp(24px,6.8vw,29px);margin:0 0 .5rem;color:var(--coral-deep);line-height:1.55}
+  .gate-card p{font-size:15.5px;color:var(--muted);margin:0 0 1.4rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 1.9rem;border:0;border-radius:999px;
+    background:linear-gradient(160deg,var(--coral),var(--coral-deep));color:#fff;font-size:16.5px;font-weight:600;
+    box-shadow:0 14px 26px -12px rgba(142,47,59,.65);transition:transform .18s,box-shadow .18s}
+  .btn:active{transform:translateY(1px)}
+
+  /* ---------- الهيكل ---------- */
+  main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:0 1.15rem 3rem}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s}
+  .reveal.in{opacity:1;transform:none}
+  .hero{text-align:center;padding:2.6rem 0 0}
+  .kicker{font-size:13px;font-weight:600;color:var(--gold);margin:0 0 .5rem}
+  h1{font-weight:700;font-size:clamp(34px,10vw,48px);line-height:1.35;margin:0 0 .6rem;color:var(--coral-deep)}
+  .lead{font-size:16.5px;line-height:2;color:var(--muted);margin:0 auto;max-width:32ch}
+
+  /* ---------- القلب ---------- */
+  .mend{padding:.4rem 0 .4rem;text-align:center}
+  .heart-btn{background:none;border:0;padding:0;width:min(80vw,285px);display:block;margin:0 auto;-webkit-tap-highlight-color:transparent}
+  .heart-btn svg{display:block;width:100%;height:auto;overflow:visible}
+  .heart-body{transform-origin:100px 100px;animation:beat 2.8s ease-in-out infinite}
+  .heart-btn.healed .heart-body{animation:none;transform:scale(1.02);transition:transform .8s ease}
+  .heart-btn.healed svg{filter:drop-shadow(0 0 18px rgba(217,169,78,.45))}
+  #crack{transition:opacity .9s ease}
+  .heart-btn.healed #crack{opacity:.10}
+  .stitch{opacity:0;transition:opacity .3s ease}
+  .stitch.on{opacity:1}
+  .stitch line{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .5s ease}
+  .stitch.on line{stroke-dashoffset:0}
+  .count{font-size:13.5px;font-weight:600;color:var(--gold);margin:.7rem 0 0}
+  .tap-hint{font-size:14.5px;color:var(--coral);margin:.2rem 0 0}
+  .promise{
+    margin-top:1.3rem;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:1.25rem 1.15rem;min-height:92px;display:grid;place-items:center;text-align:center;
+    box-shadow:0 18px 34px -26px rgba(38,51,59,.4)
+  }
+  .promise p{margin:0;font-size:17.5px;line-height:1.95;font-weight:500}
+  .promise .hint{color:var(--muted);font-size:15px;font-weight:400}
+  .promise p.pop{animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---------- الجواب ---------- */
+  .letter-wrap{padding:1.6rem 0 0}
+  .letter{
+    background:linear-gradient(175deg,#FFFFFF,#FBF7F2);border:1px solid var(--line);border-radius:20px;
+    padding:0 1.35rem;box-shadow:0 26px 50px -32px rgba(38,51,59,.45);
+    max-height:0;overflow:hidden;opacity:0;transition:max-height 1.2s ease,opacity .8s ease,padding .6s ease;
+  }
+  .letter.open{max-height:2000px;opacity:1;padding:1.9rem 1.35rem 1.5rem}
+  .letter h2{font-size:clamp(21px,5.6vw,25px);margin:0 0 1rem;color:var(--coral-deep);font-weight:700;
+    display:flex;align-items:center;gap:.55rem;line-height:1.5}
+  .letter h2 .icon{width:28px;height:28px}
+  .letter p{font-size:17px;line-height:2.15;margin:0 0 1rem}
+  .letter .sign{margin-top:1.4rem;padding-top:1.05rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+  .letter .sign b{font-size:18px;color:var(--coral-deep)}
+  .letter .sign span{font-size:13px;color:var(--muted)}
+
+  /* ---------- اللي اتعلمته ---------- */
+  .lessons{display:none;padding-top:.4rem;text-align:center}
+  .lessons.show{display:block;animation:pop .8s ease}
+  .lessons h2{font-size:clamp(22px,6vw,27px);color:var(--coral-deep);margin:.9rem 0 .3rem;font-weight:700}
+  .lessons .sub{font-size:14.5px;color:var(--muted);margin:0 0 1.2rem}
+  .cards{display:grid;gap:.85rem}
+  .flip{border:0;background:none;padding:0;perspective:900px;-webkit-tap-highlight-color:transparent;text-align:center}
+  .flip-inner{position:relative;display:block;height:138px;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,.1,.2,1)}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:.35rem;
+    padding:1rem 1.2rem;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .face.front{background:linear-gradient(160deg,#FFFDF9,#F7EDE3);border:1px solid rgba(185,131,47,.35);
+    box-shadow:0 16px 30px -24px rgba(38,51,59,.45)}
+  .face.front .icon{width:26px;height:26px}
+  .face.front b{font-family:"El Messiri",serif;font-size:20px;color:var(--coral-deep)}
+  .face.front span{font-size:12.5px;color:var(--muted)}
+  .face.back{background:linear-gradient(160deg,var(--coral),var(--coral-deep));color:#FFF6EE;
+    transform:rotateY(180deg);box-shadow:0 16px 30px -22px rgba(142,47,59,.7)}
+  .face.back p{margin:0;font-size:16.5px;line-height:2;font-weight:500}
+
+  /* ---------- الختام ---------- */
+  .outro{text-align:center;padding:2.2rem 0 0}
+  .outro .icon{width:26px;height:26px;margin-bottom:.5rem}
+  .outro .big{font-size:clamp(26px,7.8vw,34px);color:var(--coral-deep);margin:0 0 .4rem;font-weight:700;line-height:1.5}
+  .outro p{font-size:15.5px;color:var(--muted);margin:0 auto;max-width:31ch}
+  .foot{text-align:center;font-size:12px;color:rgba(95,110,120,.65);padding-top:1.9rem}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .letter{max-height:none;opacity:1;padding:1.9rem 1.35rem 1.5rem}
+    .lessons{display:block}
+  }
+</style>
+</head>
+<body>
+
+<!-- أيقونات مرسومة: إبرة وخيط، نجمة، وردة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9A94E"/><stop offset="1" stop-color="#B9832F"/>
+    </linearGradient>
+    <symbol id="i-needle" viewBox="0 0 48 48">
+      <path d="M37 9c-8 1-17 6-21 14-3 6-8 10-13 11" fill="none" stroke="#B84A55" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 5"/>
+      <path d="M12 39C21 32 33 19 41 5" fill="none" stroke="url(#goldLine)" stroke-width="3.4" stroke-linecap="round"/>
+      <ellipse cx="37.6" cy="10.4" rx="1.9" ry="3.6" fill="#F7F4EF" stroke="#B9832F" stroke-width="1.6" transform="rotate(38 37.6 10.4)"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 48 48">
+      <path d="M24 4c1.6 11 5 16.4 16 20-11 3.6-14.4 9-16 20-1.6-11-5-16.4-16-20 11-3.6 14.4-9 16-20z"
+            fill="#F3E3C6" stroke="url(#goldLine)" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="24" cy="24" r="2.6" fill="#B84A55"/>
+    </symbol>
+    <symbol id="i-rose" viewBox="0 0 48 48">
+      <path d="M24 30c0 6-1 10-3 14" fill="none" stroke="#7A8B6F" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22.5 38c-5 .5-8.5-1.5-10.5-5.5 4.5-.8 8.5 1 10.5 5.5z" fill="#A9BCA0"/>
+      <path d="M24 6c6 0 11 4.6 11 10.5C35 23 30 27 24 27s-11-4-11-10.5C13 10.6 18 6 24 6z"
+            fill="#F6D9DC" stroke="#B84A55" stroke-width="2.4"/>
+      <path d="M24 11c3.4 0 6 2.5 6 5.6 0 3.4-2.7 5.9-6 5.9s-6-2.5-6-5.9c0-2 1.1-3.8 2.8-4.8" fill="none" stroke="#B84A55" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M24 15.2c1.6 0 2.8 1.2 2.8 2.7 0 1.7-1.3 2.9-2.8 2.9" fill="none" stroke="#8E2F3B" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="gate">
+  <div class="gate-card">
+    <img loading="lazy" decoding="async" src="assets/heart.svg" alt="">
+    <p class="gate-kicker">اعتذار</p>
+    <h2>في حاجة لازم أقولها</h2>
+    <p>وفي قلب اتشرخ، محتاج يتخيّط</p>
+    <button class="btn" id="openGate">افتح</button>
+  </div>
+</div>
+
+<main>
+  <section class="hero reveal">
+    <p class="kicker">اعتذار</p>
+    <h1>أنا آسف</h1>
+    <p class="lead">مش هقول إن الكلام هيصلّح كل حاجة. بس محتاج أقوله، وأنا شايف اللي عملته.</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg class="icon"><use href="#i-needle"/></svg></div>
+
+  <section class="mend reveal">
+    <button class="heart-btn" id="heartBtn" aria-label="دوس على القلب تخيطه">
+      <svg viewBox="0 0 200 190" role="img" aria-label="قلب متشقق بيتخيط">
+        <defs>
+          <radialGradient id="hf" cx="36%" cy="24%" r="85%">
+            <stop offset="0" stop-color="#E58A92"/>
+            <stop offset=".38" stop-color="#C95A65"/>
+            <stop offset=".72" stop-color="#A93A47"/>
+            <stop offset="1" stop-color="#7A2230"/>
+          </radialGradient>
+          <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+            <stop offset=".6" stop-color="#FFFFFF" stop-opacity=".16"/>
+            <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFD9DC" stop-opacity=".8"/>
+            <stop offset=".45" stop-color="#FFD9DC" stop-opacity="0"/>
+            <stop offset="1" stop-color="#5E141D" stop-opacity=".45"/>
+          </linearGradient>
+          <linearGradient id="goldThread" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F8E7BC"/>
+            <stop offset=".5" stop-color="#E3B95E"/>
+            <stop offset="1" stop-color="#B9832F"/>
+          </linearGradient>
+          <filter id="hs" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#6E1C26" flood-opacity=".3"/>
+          </filter>
+          <filter id="threadShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="1.4" stdDeviation="1.1" flood-color="#57121B" flood-opacity=".45"/>
+          </filter>
+        </defs>
+        <g class="heart-body" filter="url(#hs)">
+          <path d="M100 174C38 134 10 102 10 66 10 37 33 16 60 16c19 0 33 11 40 25 7-14 21-25 40-25 27 0 50 21 50 50 0 36-28 68-90 108z" fill="url(#hf)"/>
+          <path d="M100 174C38 134 10 102 10 66 10 37 33 16 60 16c19 0 33 11 40 25 7-14 21-25 40-25 27 0 50 21 50 50 0 36-28 68-90 108z" fill="none" stroke="url(#rim)" stroke-width="2.4"/>
+          <ellipse cx="58" cy="48" rx="34" ry="20" fill="url(#shine)" transform="rotate(-24 58 48)"/>
+          <ellipse cx="140" cy="40" rx="16" ry="9" fill="url(#shine)" opacity=".55" transform="rotate(20 140 40)"/>
+          <path d="M101.6 45.6l-9 26 15 17-13 21 11 18-9 17" fill="none" stroke="#F0B4B9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/>
+          <path id="crack" d="M100 44l-9 26 15 17-13 21 11 18-9 17" fill="none" stroke="#57121B" stroke-width="3.4"
+                stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+          <g id="stitches" stroke="url(#goldThread)" stroke-width="4.4" stroke-linecap="round" filter="url(#threadShadow)">
+            <g class="stitch"><line x1="86" y1="47" x2="108" y2="57"/><circle cx="86" cy="47" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/><circle cx="108" cy="57" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/></g>
+            <g class="stitch"><line x1="82" y1="59" x2="104" y2="69"/><circle cx="82" cy="59" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/><circle cx="104" cy="69" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/></g>
+            <g class="stitch"><line x1="85" y1="71" x2="107" y2="81"/><circle cx="85" cy="71" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/><circle cx="107" cy="81" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/></g>
+            <g class="stitch"><line x1="94" y1="83" x2="116" y2="93"/><circle cx="94" cy="83" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/><circle cx="116" cy="93" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/></g>
+            <g class="stitch"><line x1="87" y1="95" x2="109" y2="105"/><circle cx="87" cy="95" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/><circle cx="109" cy="105" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/></g>
+            <g class="stitch"><line x1="84" y1="107" x2="106" y2="117"/><circle cx="84" cy="107" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/><circle cx="106" cy="117" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/></g>
+            <g class="stitch"><line x1="92" y1="119" x2="114" y2="129"/><circle cx="92" cy="119" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/><circle cx="114" cy="129" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/></g>
+            <g class="stitch"><line x1="87" y1="133" x2="109" y2="143"/><circle cx="87" cy="133" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/><circle cx="109" cy="143" r="3" fill="#B9832F" stroke="#F8E7BC" stroke-width="1.2"/></g>
+          </g>
+        </g>
+      </svg>
+    </button>
+    <p class="count" id="count" hidden>٠ من ٨</p>
+    <p class="tap-hint" id="tapHint">دوس على القلب، كل دوسة خيط</p>
+    <div class="promise" id="promise" aria-live="polite"><p class="hint">كل خيط بيحمل وعد</p></div>
+  </section>
+
+  <section class="letter-wrap">
+    <article class="letter" id="letter">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-rose"/></svg>عارف إن ده مش كفاية</h2>
+      <p>غلطت، ومش هبرر اللي عملته. اللي زعّلك مني مش هينساه كلام، وانت مش مطالب تسامحني عشان أنا طلبت.</p>
+      <p>مش هقول إن اليوم ده كان صعب عليّا، لأن ده مش هيفيدك في حاجة، ومش هيفرق معاك دلوقتي.</p>
+      <p>عارف إن اللي بيوجع مش الموقف بس، اللي بيوجع إحساسك إنك كنت لوحدك فيه. وده الجزء اللي مش قادر أنساه، ومش عايز أنساه، عشان ما أرجعلوش تاني.</p>
+      <p>اللي يهمني إني أقولك إني شايف اللي عملته، وإني فهمت إنه زعّلك بجد، وإنه مش هيتكرر.</p>
+      <p>مش عايزك تنسى بسرعة، ولا تتظاهر إنك تمام عشان خاطري. لو محتاج وقت، الوقت حقك. ولو محتاج كلام، أنا موجود أسمعه كله، حتى لو كان صعب عليّا.</p>
+      <p>لو لسه فيه كلام في نفسك، أنا سامع. ولو مش جاهز ترد، خد وقتك، ومتسامحنيش عشان أنا محتاج ده.</p>
+      <div class="sign">
+        <b id="fromName">اسمك</b>
+        <span id="theDate">التاريخ</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="lessons" id="lessons">
+    <div class="divider" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></div>
+    <h2>اللي اتعلمته</h2>
+    <p class="sub">تلات حاجات هفضل فاكرهم… دوس على كل بطاقة</p>
+    <div class="cards">
+      <button class="flip" aria-label="بطاقة: السكوت">
+        <span class="flip-inner">
+          <span class="face front"><svg class="icon" aria-hidden="true"><use href="#i-needle"/></svg><b>السكوت</b><span>دوس تقلبها</span></span>
+          <span class="face back"><p>السكوت وقت الزعل مش هدوء… ده بيوجع أكتر.</p></span>
+        </span>
+      </button>
+      <button class="flip" aria-label="بطاقة: الكلمة">
+        <span class="flip-inner">
+          <span class="face front"><svg class="icon" aria-hidden="true"><use href="#i-rose"/></svg><b>الكلمة</b><span>دوس تقلبها</span></span>
+          <span class="face back"><p>الكلمة اللي بتتقال بسرعة بتفضل عايشة بعد ما الموقف يخلص.</p></span>
+        </span>
+      </button>
+      <button class="flip" aria-label="بطاقة: الإصلاح">
+        <span class="flip-inner">
+          <span class="face front"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><b>الإصلاح</b><span>دوس تقلبها</span></span>
+          <span class="face back"><p>الاعتذار بداية، واللي بيصلّح بجد هو اللي بيتغيّر بعده.</p></span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section class="outro reveal">
+    <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+    <p class="big">القلب اتخيّط</p>
+    <p>بس الأثر بيفضل، وأنا عارف.</p>
+  </section>
+
+  <p class="foot">لحظة · LAHZA</p>
+</main>
+
+<script>
+  /* ====== عدّل من هنا ====== */
+  var CONFIG = {
+    from: "اسمك",
+    date: "٢٤ ديسمبر ٢٠٢٦"
+  };
+  var promises = [
+    "مش هبرر اللي عملته.",
+    "مش هقول إنك فهمتني غلط.",
+    "هسمعك للآخر، من غير ما أقطعك.",
+    "مش هخليك تشرح وجعك مرتين عشان أصدّقه.",
+    "هحاول أفهم اللي حسّيته، مش أدافع عن نفسي.",
+    "هغيّر اللي اتسبب في ده، مش أوعد وبس.",
+    "هفتكر اللي زعّلك، مش أكرره وأقول نسيت.",
+    "ومهما كان ردك، أنا هحترمه."
+  ];
+  /* ======================== */
+
+  var arDigits = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).split("").map(function(d){ return arDigits[+d]; }).join(""); }
+
+  document.getElementById("fromName").textContent = CONFIG.from;
+  document.getElementById("theDate").textContent = CONFIG.date;
+
+  var gate = document.getElementById("gate");
+  document.body.style.overflow = "hidden";
+  document.getElementById("openGate").addEventListener("click", function(){
+    gate.classList.add("opened");
+    document.body.style.overflow = "";
+    setTimeout(function(){ gate.style.display = "none"; }, 800);
+  });
+
+  var heartBtn = document.getElementById("heartBtn");
+  var stitches = document.querySelectorAll(".stitch");
+  var countEl = document.getElementById("count");
+  var promiseEl = document.getElementById("promise");
+  var tapHint = document.getElementById("tapHint");
+  var letter = document.getElementById("letter");
+  var lessons = document.getElementById("lessons");
+  var i = 0;
+
+  heartBtn.addEventListener("click", function(){
+    if (i >= stitches.length) return;
+    stitches[i].classList.add("on");
+    i++;
+    countEl.hidden = false;
+    countEl.textContent = ar(i) + " من " + ar(stitches.length);
+    showPromise(promises[i-1]);
+    if (i === stitches.length) heal();
+  });
+
+  function showPromise(t){
+    promiseEl.innerHTML = "<p>" + t + "</p>";
+    promiseEl.firstChild.classList.add("pop");
+  }
+
+  function heal(){
+    heartBtn.classList.add("healed");
+    tapHint.textContent = "خلاص، القلب اتخيّط";
+    setTimeout(function(){
+      promiseEl.innerHTML = "<p>تمن خيوط، ووعد واحد: مش هتتكرر.</p>";
+      letter.classList.add("open");
+      lessons.classList.add("show");
+      setTimeout(function(){ letter.scrollIntoView({behavior:"smooth", block:"start"}); }, 200);
+    }, 650);
+  }
+
+  document.querySelectorAll(".flip").forEach(function(card){
+    card.addEventListener("click", function(){ card.classList.toggle("flipped"); });
+  });
+
+  (function reveals(){
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)){ items.forEach(function(el){ el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>

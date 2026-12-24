@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDFBF6"/><stop offset="1" stop-color="#EFDCE0"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="32%" r="62%"><stop offset="0" stop-color="#C5A46D" stop-opacity=".30"/><stop offset="1" stop-color="#C5A46D" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCC79B"/><stop offset="1" stop-color="#C5A46D"/></linearGradient>
+<linearGradient id="burg" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#541C35"/><stop offset="1" stop-color="#3E1226"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#F3E7DC"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#3E1226" flood-opacity=".18"/></filter>
+</defs>
+<rect width="640" height="440" fill="url(#bg)"/>
+<rect width="640" height="440" fill="url(#glow)"/>
+<rect x="14" y="14" width="612" height="412" rx="18" fill="none" stroke="#C5A46D" stroke-opacity=".42"/>
+<g filter="url(#sh)"><rect x="150" y="140" width="180" height="200" rx="12" fill="url(#paper)" stroke="#C5A46D"/><rect x="150" y="140" width="180" height="42" rx="12" fill="#541C35" opacity=".9"/></g><circle cx="196" cy="230" r="7" fill="#C5A46D"/><circle cx="240" cy="230" r="7" fill="#C5A46D" opacity=".7"/><circle cx="284" cy="230" r="7" fill="#C5A46D" opacity=".4"/><circle cx="196" cy="272" r="7" fill="#C5A46D" opacity=".4"/><circle cx="240" cy="272" r="7" fill="#C5A46D" opacity=".7"/><circle cx="284" cy="272" r="7" fill="#C5A46D"/><ellipse cx="404" cy="228" rx="66" ry="66" fill="none" stroke="#C5A46D" stroke-width="9"/><ellipse cx="470" cy="228" rx="66" ry="66" fill="none" stroke="url(#burg)" stroke-width="9" opacity=".92"/><path d="M420 112 L421.76 118.24 L428 120 L421.76 121.76 L420 128 L418.24 121.76 L412 120 L418.24 118.24 Z" fill="#C5A46D" opacity="0.8"/><path d="M530 323 L531.54 328.46 L537 330 L531.54 331.54 L530 337 L528.46 331.54 L523 330 L528.46 328.46 Z" fill="#C5A46D" opacity="0.6"/></svg>

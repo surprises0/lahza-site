@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>عيد ميلاد سعيد يا نور 🎂</title>
+<link rel="icon" href="img/1.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;overflow-x:hidden;min-height:100vh}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:48px 20px 36px}
+section{margin:34px 0}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.amb{position:fixed;bottom:-50px;z-index:1;pointer-events:none;opacity:.65;animation:rise linear infinite;will-change:transform}
+@keyframes rise{to{transform:translateY(-115vh) rotate(20deg)}}
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;cursor:pointer;transition:opacity .7s ease,visibility .7s}
+#gate.open{opacity:0;visibility:hidden}
+.gate-emoji{font-size:104px;animation:bounce 1.7s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+.btn{display:inline-block;border:none;font-family:inherit;font-weight:900;font-size:20px;padding:15px 40px;border-radius:999px;cursor:pointer;text-decoration:none;animation:pulse 1.9s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.btn:active{transform:scale(.95)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pol{perspective:700px;height:196px;cursor:pointer}
+.pol-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.pol.flip .pol-in{transform:rotateY(180deg)}
+.pol-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:10px;padding:9px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.pol-back{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:17px;line-height:1.8;padding:16px}
+.ph{height:132px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:38px;color:#fff;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.ph small{font-size:14px}
+.pol figcaption{text-align:center;font-weight:700;font-size:15px;margin-top:8px;color:#555}
+.custom{border-radius:26px;padding:28px 22px;text-align:center}
+.custom h3{font-size:27px;font-weight:900;margin-bottom:8px}
+.custom>p{font-size:17px;line-height:1.9;margin-bottom:18px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:right}
+.check{border-radius:16px;padding:14px;font-weight:800;font-size:16px;line-height:1.6}
+.check span{display:block;font-size:26px;margin-bottom:4px}
+.check small{display:block;font-weight:600;font-size:13.5px;opacity:.75}
+.cta{text-align:center}
+.secret{opacity:0;transform:translateY(16px) scale(.97);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.secret.show{opacity:1;transform:none;pointer-events:auto}
+footer{text-align:center;margin-top:40px;font-size:14.5px;line-height:1.9;opacity:.85}
+footer b{letter-spacing:3px}
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flip{perspective:700px;height:150px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;font-weight:900;font-size:18px}
+.ff small{font-weight:700;font-size:15px;line-height:1.7}
+.fb{transform:rotateY(180deg)}
+
+body{background:#070505;color:#f3e5c3}
+#gate{background:radial-gradient(700px 520px at 50% 38%,#2a1e08,#070505 72%)}
+#gate h2{font-family:'Amiri',serif;font-size:38px;color:#e9c979}
+#gate p{color:#cbb27a;font-size:18px}
+#gate .btn,.gold-btn{background:linear-gradient(135deg,#e9c979,#b8860b);color:#241a02}
+.label{letter-spacing:4px;font-size:13px;color:#b8860b;font-weight:800;text-align:center}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#b8860b,transparent);margin:18px auto;max-width:340px}
+.hero{text-align:center;padding-top:26px}
+.hero h1{font-family:'Amiri',serif;font-size:84px;line-height:1.25;background:linear-gradient(100deg,#8a6414,#f6dd9a 40%,#fff6da 50%,#e9c979 60%,#8a6414);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero .sub{font-size:20px;color:#d8c08a;font-weight:600}
+.cake-wrap{margin:44px auto 8px;width:280px}
+.candles{display:flex;justify-content:space-between;padding:0 34px;position:relative;z-index:3}
+.candle{width:12px;height:52px;background:repeating-linear-gradient(180deg,#f6dd9a 0 8px,#c9a24a 8px 16px);border-radius:4px;position:relative;cursor:pointer;border:none}
+.flame{position:absolute;top:-26px;left:50%;width:16px;height:24px;margin-left:-8px;background:radial-gradient(circle at 50% 78%,#fff6da,#ffb703 55%,#fb8500);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform-origin:50% 100%;animation:flick .55s ease-in-out infinite alternate;transition:opacity .3s,transform .3s}
+@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.14,1.22) rotate(3deg)}}
+.candle.out .flame{opacity:0;transform:scale(.2)}
+.tier{margin:0 auto;border:1px solid #b8860b;background:radial-gradient(circle,#c9a24a 2.5px,transparent 3.2px) 6px 20px/36px 24px,linear-gradient(180deg,#241a08,#120c04);border-radius:14px;position:relative}
+.tier::before{content:'';position:absolute;top:0;left:0;right:0;height:14px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#8a6414,#f6dd9a,#8a6414)}
+.t1{width:210px;height:64px}.t2{width:260px;height:74px;margin-top:8px}
+.plate{width:300px;height:10px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#b8860b,transparent);border-radius:99px}
+.hint{text-align:center;color:#cbb27a;font-weight:700;margin-top:16px}
+#wishMsg{text-align:center;font-family:'Amiri',serif;font-size:27px;color:#f6dd9a;margin-top:14px}
+.card{border:1px solid #4a380f;border-radius:22px;padding:28px 24px;background:#0f0b05}
+.card h3{font-family:'Amiri',serif;font-size:30px;color:#e9c979;margin-bottom:10px;text-align:center}
+.card p{font-size:18.5px;line-height:2.05;color:#e8d9b0}
+.sec-title{font-family:'Amiri',serif;font-size:34px;color:#e9c979;text-align:center}
+.ff{background:#14100a;border:1px solid #b8860b;color:#f6dd9a}
+.fb{background:linear-gradient(150deg,#b8860b,#7a5a0c);color:#fff6da}
+.pol-face{background:#171208}.pol figcaption{color:#cbb27a}.pol-back{color:#f6dd9a}
+</style></head><body><canvas id="fx"></canvas><div class="amb" style="left:4%;font-size:15px;animation-duration:11.0s;animation-delay:0.0s">✨</div><div class="amb" style="left:12%;font-size:21px;animation-duration:12.3s;animation-delay:-1.7s">⭐</div><div class="amb" style="left:20%;font-size:27px;animation-duration:13.6s;animation-delay:-3.4s">✨</div><div class="amb" style="left:28%;font-size:33px;animation-duration:14.9s;animation-delay:-5.1s">⭐</div><div class="amb" style="left:36%;font-size:15px;animation-duration:16.2s;animation-delay:-6.8s">✨</div><div class="amb" style="left:44%;font-size:21px;animation-duration:17.5s;animation-delay:-8.5s">⭐</div><div class="amb" style="left:52%;font-size:27px;animation-duration:18.8s;animation-delay:-10.2s">✨</div><div class="amb" style="left:60%;font-size:33px;animation-duration:20.1s;animation-delay:-11.9s">⭐</div><div class="amb" style="left:68%;font-size:15px;animation-duration:21.4s;animation-delay:-13.6s">✨</div><div class="amb" style="left:76%;font-size:21px;animation-duration:22.700000000000003s;animation-delay:-15.299999999999999s">⭐</div><div class="amb" style="left:84%;font-size:27px;animation-duration:24.0s;animation-delay:-17.0s">✨</div><div class="amb" style="left:92%;font-size:33px;animation-duration:25.3s;animation-delay:-18.7s">⭐</div><div id="gate"><div class="gate-emoji">🎁</div><h2>في مفاجأة مستنياكي يا نور</h2><p>دوسي على الهدية وافتحيها</p><button class="btn">افتحي المفاجأة ✨</button></div>
+<main>
+<section class="hero reveal"><p class="label">HAPPY BIRTHDAY</p><div class="rule"></div><h1>نور</h1><p class="sub">النهارده عيد ميلاد أجمل صدفة في حياتي</p>
+<div class="cake-wrap"><div class="candles"><button class="candle" aria-label="شمعة"><span class="flame"></span></button><button class="candle" aria-label="شمعة"><span class="flame"></span></button><button class="candle" aria-label="شمعة"><span class="flame"></span></button><button class="candle" aria-label="شمعة"><span class="flame"></span></button><button class="candle" aria-label="شمعة"><span class="flame"></span></button></div><div class="tier t1"></div><div class="tier t2"></div><div class="plate"></div></div>
+<p class="hint">🕯️ انفخي الشمعات.. دوسي على كل شمعة تطفيها واتمني أمنية</p><p id="wishMsg" class="secret">اتحققت الأمنية خلاص.. لأنك في حياتي ❤️</p></section>
+<section class="card reveal"><p class="label">LETTER</p><h3>رسالة ليكي</h3><p>كل سنة وانتي طيبة يا نور. في ناس وجودهم بيعدي، وناس وجودهم بيغير كل حاجة.. وانتي من النوع التاني. ضحكتك بتصلح أي يوم وحش، وكلامك بيهون أي تعب. السنة دي عايز أشوفك محققة كل اللي بتتمنيه، وأنا جنبك في كل خطوة.</p></section>
+<section class="reveal"><p class="label">WISHES</p><h3 class="sec-title">أمنياتي ليكي</h3><div class="rule"></div><div class="flip-grid"><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">💖</span>حب يدوم<small>دوسي واقلبي</small></div><div class="ff fb"><small>ربنا يخليكي ليا العمر كله</small></div></div></div><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">🌟</span>سنة نجاح<small>دوسي واقلبي</small></div><div class="ff fb"><small>كل خطوة فيها تقربك من حلمك</small></div></div></div><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">😊</span>ضحكة ما تفارقكيش<small>دوسي واقلبي</small></div><div class="ff fb"><small>ضحكتك أحلى ما في يومي</small></div></div></div><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">🕊️</span>راحة بال<small>دوسي واقلبي</small></div><div class="ff fb"><small>قلبك دايمًا مطمن ومرتاح</small></div></div></div></div></section>
+<section class="reveal"><p class="label">MEMORIES</p><h3 class="sec-title">ذكرياتنا</h3><div class="rule"></div><div class="gallery"><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#8a6414,#3a2a06)">🎂<small>صورتكم هنا 📸</small></div><figcaption>أحلى يوم</figcaption></div><div class="pol-face pol-back">اليوم اللي الدنيا نورت فيه</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#b8860b,#5c430a)">🥂<small>صورتكم هنا 📸</small></div><figcaption>ضحكتك</figcaption></div><div class="pol-face pol-back">ضحكتك عيد لوحدها</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#6b4e0e,#241a02)">🌙<small>صورتكم هنا 📸</small></div><figcaption>سهرتنا</figcaption></div><div class="pol-face pol-back">ليلة ما تتنسيش</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#c9a24a,#7a5a0c)">🎁<small>صورتكم هنا 📸</small></div><figcaption>مفاجآتك</figcaption></div><div class="pol-face pol-back">كل مفاجأة منك عيد</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#94700f,#332505)">✨<small>صورتكم هنا 📸</small></div><figcaption>نورك</figcaption></div><div class="pol-face pol-back">انتي النور كله</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#a87e1c,#4a380f)">❤️<small>صورتكم هنا 📸</small></div><figcaption>قلبي</figcaption></div><div class="pol-face pol-back">قلبي اختارك من زمان</div></div></figure></div></section>
+<section class="custom reveal" style="background:linear-gradient(160deg,#171208,#0f0b05)"><h3>✨ صفحتك بتتعمل مخصوص ليك</h3><p>النموذج اللي شايفه ده مجرد بداية، صفحتك الحقيقية بتتفصل على مقاس حكايتكم بالظبط:</p><div class="checks"><div class="check" style="background:#1f180b"><span>📸</span>صوركم الحقيقية<small>أحلى صور ليكم سوا بدل الصور التجريبية</small></div><div class="check" style="background:#1f180b"><span>💑</span>أسمائكم<small>اسمك واسم اللي بتحبه في كل مكان</small></div><div class="check" style="background:#1f180b"><span>💌</span>رسايل وكلام من قلبك<small>كلامك انت بصياغة حلوة تليق بمشاعرك</small></div><div class="check" style="background:#1f180b"><span>📅</span>تاريخكم المميز<small>عداد بيحسب أيامكم أو عدّاد تنازلي لمناسبتكم</small></div><div class="check" style="background:#1f180b"><span>🎵</span>أغنيتكم المفضلة<small>الأغنية اللي بتفكركم ببعض</small></div><div class="check" style="background:#1f180b"><span>🎨</span>ألوان على ذوقك<small>التصميم كله بيتظبط على ذوقكم</small></div></div></section>
+<section class="cta reveal"><div class="card secret" id="finalSecret"><h3>آخر كلمة</h3><p>بحبك أكتر من امبارح، وأقل من بكره. كل سنة وانتي حبيبتي ❤️</p></div></section>
+<footer><img loading="lazy" decoding="async" src="img/2.webp" alt="LAHZA" width="34" height="34" style="border-radius:9px;vertical-align:middle"> <b>LAHZA لحظة</b><br>مش مجرد هدية.. دي لحظة متتنسيش</footer>
+</main>
+<script>
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[],raf=null;
+function resize(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',resize);resize();
+const COLORS=['#f6dd9a','#e9c979','#b8860b','#ffffff','#ffb703'];
+function burst(n,x,y){n=Math.min(n,70-parts.length);for(let i=0;i<n;i++)parts.push({x:x??Math.random()*cv.width,y:y??-16,vx:(Math.random()-.5)*6,vy:2+Math.random()*4,r:Math.random()*3.14,vr:(Math.random()-.5)*.25,s:5+Math.random()*7,c:COLORS[i%COLORS.length]});if(!raf)tick();}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+24);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);cx.restore();}if(parts.length){raf=requestAnimationFrame(tick)}else{raf=null;cx.clearRect(0,0,cv.width,cv.height)}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.pol,.flip').forEach(el=>el.addEventListener('click',()=>el.classList.toggle(el.classList.contains('pol')?'flip':'on')));
+document.getElementById('gate').addEventListener('click',function(){this.classList.add('open');burst(55);setTimeout(()=>burst(40),420);});
+
+let lit=5;
+document.querySelectorAll('.candle').forEach(c=>c.addEventListener('click',e=>{if(c.classList.contains('out'))return;c.classList.add('out');lit--;burst(10,e.clientX,e.clientY);if(lit===0){burst(65);setTimeout(()=>burst(45),450);document.getElementById('wishMsg').classList.add('show');document.getElementById('finalSecret').classList.add('show');}}));
+
+</script>
+</body></html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LAHZA — غرفة الاحتفال</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#1d0b1e;--bg2:#2a1030;--card:#351638;--pink:#f2a7bb;--mag:#e84393;--gold:#f5c86b;--cream:#fff6e9;--mut:#e8c9d4}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 600px at 80% -5%,#4a1745,transparent),radial-gradient(800px 500px at 10% 30%,#3a1233,transparent),linear-gradient(var(--bg),#160716);color:var(--cream);font-family:Cairo,system-ui,sans-serif;overflow-x:hidden}
+#bar{position:fixed;top:0;right:0;height:5px;width:0;background:linear-gradient(90deg,var(--gold),var(--mag));z-index:50;transition:width .5s}
+#sound{position:fixed;bottom:16px;left:16px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:#351638dd;color:#fff;font-size:20px;cursor:pointer}
+.wrap{width:min(1100px,100%);margin:auto;padding:0 clamp(16px,4vw,48px)}
+section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 0;position:relative}
+.pill{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:7px 22px;font-weight:800;font-size:15px;margin-bottom:22px;background:#00000033}
+h1,h2{font-family:Amiri,serif;color:var(--pink);font-size:clamp(40px,7vw,76px);line-height:1.25;font-weight:700}
+h2{font-size:clamp(36px,6vw,64px)}
+.sub{color:var(--mut);font-size:clamp(17px,2.4vw,22px);line-height:2;max-width:720px;margin:14px auto 30px;font-weight:600}
+section>.reveal{width:100%;display:flex;flex-direction:column;align-items:center}.lockable{width:100%;display:flex;flex-direction:column;align-items:center}.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+.card{background:linear-gradient(160deg,#3d1a42,#2b1030);border:1px solid #f2a7bb33;border-radius:26px;padding:clamp(20px,4vw,44px);width:min(860px,100%);box-shadow:0 30px 70px #0009;position:relative}
+.card:before,.card:after{content:"";position:absolute;top:-14px;width:110px;height:30px;background:#c9a86a88;transform:rotate(-4deg);border-radius:3px}
+.card:before{right:8%}.card:after{left:8%;transform:rotate(4deg)}
+.btn{background:linear-gradient(135deg,var(--mag),#b83a8c);color:#fff;border:0;border-radius:999px;padding:15px 38px;font:800 18px Cairo;cursor:pointer;box-shadow:0 12px 30px #e8439355;transition:transform .2s;margin-top:28px}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+.next{display:inline-block}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+/* envelope */
+#env{width:min(480px,88vw);aspect-ratio:1.55;background:linear-gradient(160deg,#fff3df,#f7dcbc);border-radius:18px;position:relative;cursor:pointer;box-shadow:0 30px 60px #000a;margin:70px auto 10px;transition:transform .4s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#env:hover{transform:scale(1.02) rotate(-.5deg)}
+#env .flap{position:absolute;inset:0;background:linear-gradient(160deg,#f9e3c2,#efcfa4);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top center;transition:transform .8s;z-index:3;pointer-events:none}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env .letter{position:absolute;left:6%;right:6%;top:30%;bottom:6%;background:#fffdf7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:Amiri;font-size:clamp(26px,5vw,40px);color:#8a3a5c;transition:transform .9s .25s;padding:16px;z-index:1;pointer-events:none;box-shadow:0 8px 24px #0002}
+#env.open .letter{transform:translateY(-58%);z-index:4}
+#seal{pointer-events:none;position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7dab,#c2185b);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 24px #0007;transition:.5s;z-index:2}
+#env.open #seal{transform:translate(-50%,-160%) scale(.4);opacity:0}
+.petal{position:absolute;font-size:26px;pointer-events:none;animation:fall 2.4s ease-in forwards;z-index:5}
+@keyframes fall{to{transform:translateY(46vh) rotate(300deg);opacity:0}}
+/* room */
+.roombox{width:min(520px,100%,calc(62svh*0.562));margin:auto;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 30px 70px #000b;border:1px solid #f5c86b44}
+.roombox img{width:100%;display:block;aspect-ratio:780/1387;object-fit:cover;transition:filter 1.4s}
+.roombox.dark img{filter:brightness(.38) saturate(.8)}
+.hot{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:50%}
+.hot:after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 #f5c86b99;animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 18px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.heart{position:absolute;font-size:26px;animation:rise 1.8s forwards;pointer-events:none;z-index:6}
+@keyframes rise{to{transform:translateY(-130px) scale(1.4);opacity:0}}
+/* gift */
+#gift{font-size:clamp(110px,24vw,170px);cursor:pointer;background:none;border:0;transition:transform .3s;line-height:1.15}
+#gift:active{transform:scale(.92) rotate(-4deg)}
+#balloons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;min-height:120px;margin-top:8px}
+.bal{font-size:74px;background:none;border:0;cursor:pointer;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+#wish{font-family:Amiri;font-size:clamp(26px,4.5vw,38px);color:var(--gold);min-height:56px}
+/* tv */
+.tv{width:min(760px,100%);margin:auto;background:#12060f;border:10px solid #241026;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px #000b}
+.screen{aspect-ratio:16/9;background:radial-gradient(circle at 50% 40%,#4a1745,#170a1e);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.screen img,.screen video{width:100%;height:100%;object-fit:cover;display:none}
+.screen .ph{color:var(--mut);font-weight:800;font-size:19px;padding:20px;line-height:2}
+#prog{height:8px;background:#ffffff22;display:none}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--mag))}
+#disc{width:118px;height:118px;border-radius:50%;border:0;cursor:pointer;margin:22px auto 4px;display:block;background:conic-gradient(#ddd,#999,#eee,#888,#ddd);position:relative;box-shadow:0 14px 34px #0009;transition:transform .7s;font-size:38px}
+#disc.spin{animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* book album */
+.bookimg,.cakeimg{width:min(760px,100%);border-radius:22px;display:block;margin:auto;box-shadow:0 26px 60px #000a}
+#bookMsg{font-family:Amiri;font-size:clamp(24px,4.4vw,36px);color:var(--pink);line-height:1.9;min-height:110px;margin-top:24px}
+input[type=text]{width:min(520px,100%);padding:15px 20px;border-radius:999px;border:1.5px solid #f2a7bb66;background:#1d0b1e;color:#fff;font:700 17px Cairo;text-align:center;outline:none}
+.album{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,3vw,26px);width:min(900px,100%)}
+@media(max-width:640px){.album{grid-template-columns:1fr 1fr}.album .pol:last-child{grid-column:1/-1;width:55%;margin:auto}}
+.pol{background:#fffdf7;color:#6b3350;border-radius:8px;padding:10px 10px 16px;cursor:pointer;transform:rotate(-2deg);transition:transform .4s;box-shadow:0 18px 40px #0009;border:0;font-family:Cairo}
+.pol:nth-child(2){transform:rotate(2deg)}.pol:hover{transform:rotate(0) scale(1.04)}
+.pol .ph2{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(150deg,#f7c8d8,#b83a8c);color:#fff;overflow:hidden}
+.pol .ph2 img{width:100%;height:100%;object-fit:cover}
+.pol b{display:block;margin-top:12px;font-size:16px}
+.pol span{display:none;color:#8a5a70;font-weight:700;line-height:1.8;margin-top:6px}
+.pol.open span{display:block}
+/* cake */
+.cakewrap{position:relative;width:min(520px,92vw);margin:auto}
+.cakeimg{aspect-ratio:2/3;object-fit:cover}
+#candles{position:absolute;left:12%;right:12%;top:9%;display:flex;justify-content:space-between}
+.candle{background:none;border:0;font-size:clamp(34px,8vw,52px);cursor:pointer;filter:drop-shadow(0 0 14px #ffb347);transition:.4s;padding:6px}
+.candle.out{filter:grayscale(1) brightness(.6);transform:translateY(4px)}
+/* letter ticket */
+#letterCard{cursor:pointer;perspective:900px}
+#letterInner{transition:transform .9s;transform-style:preserve-3d;position:relative;min-height:230px}
+#letterCard.flip #letterInner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center}
+.big{font-family:Amiri;font-size:clamp(30px,5.5vw,46px);color:var(--pink);line-height:1.8}
+.count{display:flex;gap:clamp(8px,2.5vw,20px);justify-content:center;direction:ltr;margin-top:10px}
+.count div{background:#1d0b1e;border:1px solid #f5c86b55;border-radius:18px;padding:16px 8px;width:clamp(68px,17vw,118px)}
+.count b{font-size:clamp(30px,6vw,52px);color:var(--gold);display:block}
+.count span{color:var(--mut);font-weight:800}
+#finaleName{font-size:clamp(56px,12vw,120px)}
+.conf{position:fixed;top:-20px;z-index:60;pointer-events:none;animation:conf 3s ease-in forwards}
+@keyframes conf{to{transform:translateY(108vh) rotate(720deg);opacity:.2}}
+footer{padding:34px;text-align:center;color:var(--mut);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div id="bar"></div><button id="sound" aria-label="الصوت">🔇</button>
+<main class="wrap">
+
+<section id="s0"><div class="reveal in">
+<div class="pill">💜 LAHZA لحظة</div>
+<h1>مفاجأة لـ<span class="nm">ملاك</span></h1>
+<p class="sub">مش مجرد هدية.. دي لحظة متتنسيش 🎁<br>افتحي الظرف وابدأي الرحلة</p>
+<div id="env" role="button" tabindex="0" aria-label="افتحي الظرف"><div class="letter">إلى <span class="nm">ملاك</span> 💌</div><div class="flap"></div><div id="seal">❤️</div></div>
+<button class="btn next" data-go="s1">ادخلي الغرفة ✨</button>
+</div></section>
+
+<section id="s1"><div class="reveal">
+<div class="pill">١ · غرفة الاحتفال</div><h2>الغرفة مستنياكي</h2>
+<p class="sub">ولّعي الأنوار، ودوسي على القطة والهدية والتلفزيون جوه الصورة</p>
+<div class="lockable"><div class="roombox dark" id="roombox">
+<img loading="lazy" decoding="async" src="img/1.webp" alt="غرفة احتفال دافية">
+<button class="hot" id="hotLamp" style="left:6%;top:16%;width:20%;height:12%" aria-label="اللمبة"></button>
+<button class="hot" id="hotCat" style="left:58%;top:66%;width:24%;height:10%" aria-label="القطة"></button>
+<button class="hot" id="hotGift" style="left:12%;top:58%;width:24%;height:12%" aria-label="الهدية"></button>
+<button class="hot" id="hotTv" style="left:34%;top:30%;width:34%;height:16%" aria-label="التلفزيون"></button>
+</div>
+<button class="btn" id="lights">ولّعي أنوار الغرفة 💡</button><br>
+<button class="btn next" data-go="s2">الخيط اللي بعده 🎁</button></div>
+</div></section>
+
+<section id="s2"><div class="reveal">
+<div class="pill">٢ · الهدية</div><h2>دوسي على الهدية ٣ مرات</h2>
+<p class="sub">كل دوسة تقرّب المفاجأة.. وبعدها فرقعي بالونات الأمنيات</p>
+<div class="lockable"><button id="gift">🎁</button>
+<div id="balloons"></div><div id="wish"></div>
+<button class="btn next" data-go="s3">الخيط اللي بعده 📺</button></div>
+</div></section>
+
+<section id="s3"><div class="reveal">
+<div class="pill">٣ · الأسطوانة</div><h2>فيلمك الخاص</h2>
+<p class="sub">دوسي على الأسطوانة تدخل التلفزيون وتشغّل فيديو أو صور العميل</p>
+<div class="lockable"><div class="tv"><div class="screen" id="screen">
+<div class="ph" id="screenPh">📺<br>هنا فيديو أو صور العميل</div>
+<img loading="lazy" decoding="async" id="slide" alt="صور العميل"><video id="vid" playsinline controls></video>
+</div><div id="prog"><i id="progBar"></i></div></div>
+<button id="disc" aria-label="الأسطوانة">💿</button>
+<button class="btn" id="eject" style="display:none">إخراج الأسطوانة ⏏️</button><br>
+<button class="btn next" data-go="s4">الخيط اللي بعده 📖</button></div>
+</div></section>
+
+<section id="s4"><div class="reveal">
+<div class="pill">٤ · الكتاب</div><h2>أيامنا الحلوة</h2>
+<div class="lockable"><img loading="lazy" decoding="async" class="bookimg" src="img/2.webp" alt="كتاب مفتوح">
+<div id="bookMsg"></div>
+<input type="text" id="wishInput" placeholder="اكتبي أمنية واحفظيها في الكتاب ✍️" maxlength="80"><br>
+<button class="btn" id="saveWish">احفظي الأمنية 💾</button><br>
+<button class="btn next" data-go="s5">الخيط اللي بعده 📸</button></div>
+</div></section>
+
+<section id="s5"><div class="reveal">
+<div class="pill">٥ · الألبوم</div><h2>صفحات من حكايتنا</h2>
+<p class="sub">كل صورة وراها حكاية.. دوسي على أي صورة عشان تقلبيها وتقري اللي وراها</p>
+<div class="lockable"><div class="album" id="album"></div>
+<button class="btn next" data-go="s6">الخيط اللي بعده 🎂</button></div>
+</div></section>
+
+<section id="s6"><div class="reveal">
+<div class="pill">٦ · التورتة</div><h2>اطفي الشموع</h2>
+<p class="sub">مرري صباعك أو دوسي على كل شمعة لحد ما تطفي كلها واتمني أمنية</p>
+<div class="lockable"><div class="cakewrap"><img loading="lazy" decoding="async" class="cakeimg" src="img/3.webp" alt="تورتة عيد ميلاد"><div id="candles"></div></div>
+<button class="btn next" data-go="s7">الخيط اللي بعده 💌</button></div>
+</div></section>
+
+<section id="s7"><div class="reveal">
+<div class="pill">٧ · الجواب</div><h2>جواب ليكي</h2>
+<p class="sub">دوسي على البطاقة تقلب وتقرأي الرسالة</p>
+<div class="lockable"><div class="card" id="letterCard" style="min-height:300px"><div id="letterInner">
+<div class="face"><div class="big">💌<br>دوسي هنا</div></div>
+<div class="face back"><div class="big" id="letterText"></div><p class="sub" id="letterFrom"></p></div>
+</div></div>
+<button class="btn next" data-go="s8">الخيط اللي بعده 🎟️</button></div>
+</div></section>
+
+<section id="s8"><div class="reveal">
+<div class="pill">٨ · التذكرة</div><h2>العدّاد شغال</h2>
+<p class="sub">تذكرة للمناسبة الجاية.. والوقت بيعدّ لحد ما نتقابل</p>
+<div class="lockable"><div class="card"><div class="big">🎟️ تذكرة <span class="nm">ملاك</span></div>
+<div class="count"><div><b id="cD">٠</b><span>يوم</span></div><div><b id="cH">٠</b><span>ساعة</span></div><div><b id="cM">٠</b><span>دقيقة</span></div><div><b id="cS">٠</b><span>ثانية</span></div></div></div>
+<button class="btn next" data-go="s9">النهاية ✨</button></div>
+</div></section>
+
+<section id="s9"><div class="reveal">
+<div class="pill">💜 النهاية</div>
+<h2 id="finaleName">ملاك</h2>
+<p class="sub" id="finaleMsg"></p>
+<div class="lockable"><button class="btn" id="restart">من الأول 🔁</button></div>
+</div></section>
+</main>
+<footer>LAHZA لحظة 💜 مش مجرد هدية.. دي لحظة متتنسيش</footer>
+<script>
+const q=new URLSearchParams(location.search);
+const name=q.get('name')||'ملاك',from=q.get('from')||'أحمد';
+const msg=q.get('msg')||'كل سنة وانتي حكايتي المفضلة، وكل يوم معاكي لحظة متتنسيش.';
+const photos=(q.get('photos')||'').split(',').filter(Boolean),video=q.get('video')||'';
+document.querySelectorAll('.nm').forEach(e=>e.textContent=name);
+finaleName.textContent=name;finaleMsg.textContent=msg;letterText.textContent=msg;letterFrom.textContent='— من '+from+' 💜';
+let done=0;const total=9;const counted=new Set();
+function unlock(i){if(!counted.has(i)){counted.add(i);done++;bar.style.width=(done/total*100)+'%';}}
+function showNext(sec){sec.querySelector('.next')?.classList.add('show');}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+/* sound */
+let AC,on=false;sound.onclick=()=>{on=!on;sound.textContent=on?'🔊':'🔇';if(on)tone(660)};
+function tone(f,d=.18){if(!on)return;AC=AC||new(window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
+function confetti(n=70){for(let i=0;i<n;i++){const c=document.createElement('div');c.className='conf';c.textContent=['🎉','✨','💜','🌸'][i%4];c.style.left=Math.random()*100+'vw';c.style.fontSize=16+Math.random()*20+'px';c.style.animationDelay=(Math.random()*.6)+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
+/* envelope */
+let envOpen=false;
+function openEnv(){if(envOpen)return;envOpen=true;env.classList.add('open');tone(523);setTimeout(()=>tone(784),180);
+for(let i=0;i<22;i++){const p=document.createElement('div');p.className='petal';p.textContent=['🌸','🌺','💮'][i%3];p.style.left=(8+Math.random()*84)+'%';p.style.top='-4%';p.style.animationDelay=(Math.random()*.8)+'s';document.getElementById('s0').append(p);setTimeout(()=>p.remove(),3600)}
+unlock(1);showNext(document.getElementById('s0'));setTimeout(()=>document.querySelector('#s0 .next').scrollIntoView({behavior:'smooth',block:'center'}),1150);}
+env.addEventListener('pointerdown',openEnv);env.addEventListener('click',openEnv);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
+/* room */
+let lit=false;
+function lightRoom(){if(lit)return;lit=true;roombox.classList.add('dark');setTimeout(()=>roombox.classList.remove('dark'),60);tone(880);unlock(2);showNext(document.getElementById('s1'));}
+lights.onclick=lightRoom;hotLamp.onclick=lightRoom;
+hotCat.onclick=e=>{for(let i=0;i<6;i++){const h=document.createElement('div');h.className='heart';h.textContent='💜';h.style.left=(60+Math.random()*18)+'%';h.style.top='68%';h.style.animationDelay=(i*.14)+'s';roombox.append(h);setTimeout(()=>h.remove(),2600)}tone(990)};
+hotGift.onclick=()=>{lightRoom();document.getElementById('s2').scrollIntoView({behavior:'smooth'})};
+hotTv.onclick=()=>{lightRoom();document.getElementById('s3').scrollIntoView({behavior:'smooth'})};
+/* gift */
+let taps=0,popped=0;const wishes=['أمنية: ضحكة ما تخلصش 😄','أمنية: سفرية حلوة ✈️','أمنية: كل اللي جاي أحلى 💜'];
+gift.onclick=()=>{taps++;tone(440+taps*110);gift.style.transform=`scale(${1+taps*.07}) rotate(${taps*3}deg)`;
+if(taps===3){gift.textContent='🎉';['🎈','🎈','🎈'].forEach((b,i)=>{const btn=document.createElement('button');btn.className='bal';btn.textContent=b;btn.onclick=()=>{btn.textContent='💥';btn.disabled=true;wish.textContent=wishes[popped];tone(700+popped*120);popped++;if(popped===3){unlock(3);showNext(document.getElementById('s2'));confetti(36)}};balloons.append(btn)})}};
+/* tv */
+let slideTimer,idx=0,playing=false;
+const demo=['🌅 هنا صورة العميل الأولى','💑 هنا صورتهم التانية','🎂 هنا ذكرى حلوة'];
+disc.onclick=()=>{if(playing)return;playing=true;disc.classList.add('spin');tone(587);eject.style.display='inline-block';prog.style.display='block';screenPh.style.display='none';
+if(video){vid.src=video;vid.style.display='block';vid.play().catch(()=>{})}
+else{slide.style.display='block';const show=()=>{if(photos.length){slide.src=photos[idx%photos.length];slide.alt='صورة العميل'}else{slide.removeAttribute('src');slide.style.background=['linear-gradient(150deg,#f7c8d8,#b83a8c)','linear-gradient(150deg,#f5c86b,#e84393)','linear-gradient(150deg,#7b2d8b,#e84393)'][idx%3];screenPh.style.display='flex';screenPh.textContent=demo[idx%3]}progBar.style.width=((idx%3)+1)/3*100+'%';idx++};show();slideTimer=setInterval(show,2600)}
+unlock(4);showNext(document.getElementById('s3'));};
+eject.onclick=()=>{playing=false;disc.classList.remove('spin');clearInterval(slideTimer);vid.pause();vid.style.display='none';slide.style.display='none';prog.style.display='none';screenPh.style.display='flex';screenPh.innerHTML='📺<br>هنا فيديو أو صور العميل';eject.style.display='none'};
+/* book */
+let typed=false;
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!typed){typed=true;let i=0;const t=setInterval(()=>{bookMsg.textContent=msg.slice(0,++i);if(i>=msg.length){clearInterval(t);unlock(5);showNext(document.getElementById('s4'))}},45)}}),{threshold:.35}).observe(document.getElementById('s4'));
+saveWish.onclick=()=>{const v=wishInput.value.trim();if(!v)return;localStorage.setItem('lahza-wish',v);bookMsg.textContent='اتحفظت أمنيتك في الكتاب: «'+v+'» 💜';tone(880);unlock(5);showNext(document.getElementById('s4'))};
+const saved=localStorage.getItem('lahza-wish');if(saved)wishInput.value=saved;
+/* album */
+const caps=[['أول لحظة','هنا حكاية أول صورة'],['ضحكة','هنا حكاية الصورة التانية'],['ذكرى','هنا حكاية الصورة التالتة']];
+let opened=0;
+caps.forEach((c,i)=>{const b=document.createElement('button');b.className='pol';
+b.innerHTML=`<div class="ph2">${photos[i]?`<img loading="lazy" decoding="async" src="${photos[i]}" alt="">`:'📸'}</div><b>${c[0]}</b><span>${c[1]}</span>`;
+b.onclick=()=>{if(!b.classList.contains('open')){b.classList.add('open');opened++;tone(620+opened*90);if(opened===3){unlock(6);showNext(document.getElementById('s5'))}}};
+album.append(b)});
+/* cake */
+let out=0;
+for(let i=0;i<5;i++){const c=document.createElement('button');c.className='candle';c.textContent='🕯️';c.setAttribute('aria-label','شمعة');
+const ext=()=>{if(c.classList.contains('out'))return;c.classList.add('out');c.textContent='💨';out++;tone(520-out*40);if(out===5){confetti(80);unlock(7);showNext(document.getElementById('s6'))}};
+c.onclick=ext;c.onpointerenter=e=>{if(e.pointerType==='touch'||e.buttons)ext()};candles.append(c)}
+/* letter */
+letterCard.onclick=()=>{letterCard.classList.toggle('flip');tone(740);unlock(8);showNext(document.getElementById('s7'))};
+/* ticket */
+const target=q.get('date')?new Date(q.get('date')):new Date(Date.now()+7*864e5);
+setInterval(()=>{let d=Math.max(0,target-Date.now());cD.textContent=Math.floor(d/864e5);cH.textContent=Math.floor(d/36e5)%24;cM.textContent=Math.floor(d/6e4)%60;cS.textContent=Math.floor(d/1e3)%60},500);
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){unlock(9);showNext(document.getElementById('s8'));}}),{threshold:.4}).observe(document.getElementById('s8'));
+let finaleSeen=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!finaleSeen){finaleSeen=true;confetti(90)}}),{threshold:.5}).observe(document.getElementById('s9'));
+restart.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script></body></html>

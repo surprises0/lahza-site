@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" width="200" height="190" role="img" aria-label="قلب متشقق">
+  <defs>
+    <radialGradient id="hf" cx="36%" cy="24%" r="85%">
+      <stop offset="0" stop-color="#E58A92"/>
+      <stop offset=".38" stop-color="#C95A65"/>
+      <stop offset=".72" stop-color="#A93A47"/>
+      <stop offset="1" stop-color="#7A2230"/>
+    </radialGradient>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#FFFFFF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD9DC" stop-opacity=".8"/>
+      <stop offset=".45" stop-color="#FFD9DC" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5E141D" stop-opacity=".45"/>
+    </linearGradient>
+    <filter id="hs" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#6E1C26" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <g filter="url(#hs)">
+    <path d="M100 174C38 134 10 102 10 66 10 37 33 16 60 16c19 0 33 11 40 25 7-14 21-25 40-25 27 0 50 21 50 50 0 36-28 68-90 108z" fill="url(#hf)"/>
+    <path d="M100 174C38 134 10 102 10 66 10 37 33 16 60 16c19 0 33 11 40 25 7-14 21-25 40-25 27 0 50 21 50 50 0 36-28 68-90 108z" fill="none" stroke="url(#rim)" stroke-width="2.4"/>
+    <ellipse cx="58" cy="48" rx="34" ry="20" fill="url(#shine)" transform="rotate(-24 58 48)"/>
+    <ellipse cx="140" cy="40" rx="16" ry="9" fill="url(#shine)" opacity=".55" transform="rotate(20 140 40)"/>
+    <path d="M101.6 45.6l-9 26 15 17-13 21 11 18-9 17" fill="none" stroke="#F0B4B9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/>
+    <path d="M100 44l-9 26 15 17-13 21 11 18-9 17" fill="none" stroke="#57121B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  </g>
+</svg>

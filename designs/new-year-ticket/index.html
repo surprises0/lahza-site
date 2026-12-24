@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LAHZA — تذكرة منتصف الليل</title>
+<meta name="description" content="هدية رأس سنة تفاعلية من LAHZA: تذكرة قطار تعبر بك من سنة لسنة">
+<style>
+@font-face{font-family:'Naskh';src:url(fonts/1.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Plex Arabic';src:url(fonts/2.woff2) format('woff2');font-weight:300 800;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0b0e24;--ink2:#161b3d;--violet:#7c5cff;--magenta:#ff4fa3;--lav:#c9b8ff;--gold:#e8c884;--cream:#fdf6e9;--muted:#b9b3d9}
+html{scroll-behavior:smooth}
+body{font-family:"Plex Arabic",system-ui,sans-serif;background:var(--ink);color:var(--cream);overflow-x:hidden}
+h1,h2,.serif{font-family:Naskh,serif;font-weight:700}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
+section{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 22px;gap:18px}
+.kicker{letter-spacing:.35em;font-size:12px;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(40px,11vw,84px);line-height:1.15;background:linear-gradient(120deg,#fff,var(--lav) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(30px,8vw,54px);line-height:1.25}
+.lead{color:var(--muted);font-size:clamp(16px,4.4vw,20px);line-height:1.9;max-width:560px}
+.names{font-size:clamp(20px,5.5vw,30px);color:var(--gold)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.moon{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8e6,#f3d9a0 60%,#d9ae62);box-shadow:0 0 60px 18px rgba(243,217,160,.35);animation:float 5s ease-in-out infinite;cursor:pointer;border:0}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.ticket{position:relative;width:min(88vw,520px);background:linear-gradient(135deg,#fff8ea,#f7e8c8);color:#2a2140;border-radius:20px;padding:26px 24px;text-align:right;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:rotate(-1.5deg);cursor:pointer;border:0;font-family:inherit}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:30px;height:30px;border-radius:50%;background:var(--ink);transform:translateY(-50%)}
+.ticket:before{right:-15px}.ticket:after{left:-15px}
+.ticket .route{display:flex;justify-content:space-between;align-items:center;font-family:Naskh,serif;font-size:clamp(26px,7vw,40px);font-weight:700}
+.ticket .route .arrow{color:var(--magenta);font-size:26px}
+.ticket .meta{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:2px dashed #cbb98d;font-size:14px;color:#6b5d8f}
+.stamp{position:absolute;inset-inline-end:18px;bottom:52px;border:3px solid var(--magenta);color:var(--magenta);border-radius:10px;padding:4px 14px;font-weight:700;transform:rotate(-14deg) scale(2.4);opacity:0;transition:.45s cubic-bezier(.2,1.6,.4,1)}
+.ticket.stamped .stamp{opacity:1;transform:rotate(-14deg) scale(1)}
+.hint{font-size:14px;color:var(--lav);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.scrollcue{position:absolute;bottom:26px;font-size:26px;color:var(--gold);animation:bob 1.8s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.count{display:flex;gap:12px;direction:ltr}
+.count div{background:rgba(255,255,255,.06);border:1px solid rgba(201,184,255,.35);border-radius:18px;padding:16px 10px;min-width:74px;backdrop-filter:blur(6px)}
+.count b{display:block;font-size:clamp(30px,9vw,48px);font-variant-numeric:tabular-nums;color:#fff}
+.count span{font-size:12px;color:var(--muted)}
+.cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:980px}
+.polaroid{width:min(78vw,260px);background:#fffdf7;color:#332a4d;border-radius:8px;padding:12px 12px 18px;box-shadow:0 24px 50px rgba(0,0,0,.5);cursor:pointer;border:0;font-family:inherit;transition:transform .5s}
+.polaroid:nth-child(1){transform:rotate(-3deg)}.polaroid:nth-child(2){transform:rotate(2deg) translateY(14px)}.polaroid:nth-child(3){transform:rotate(-1.5deg)}
+.polaroid:hover{transform:rotate(0) translateY(-6px) scale(1.03)}
+.polaroid .ph{height:190px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:64px}
+.ph1{background:linear-gradient(160deg,#2b1b5e,#7c5cff 60%,#ff4fa3)}
+.ph2{background:linear-gradient(160deg,#0e2a4a,#2f7fd0 55%,#ffd98a)}
+.ph3{background:linear-gradient(160deg,#3d1030,#b03a7a 55%,#ffb37a)}
+.polaroid p{margin-top:14px;font-size:16px;line-height:1.8;min-height:58px}
+.polaroid small{color:#8a7fb0}
+.bigdays{font-family:Naskh,serif;font-size:clamp(70px,20vw,140px);line-height:1;color:var(--gold);text-shadow:0 0 44px rgba(232,200,132,.45)}
+.timeline{padding-inline-start:16px;width:min(92vw,560px);text-align:right;display:grid;gap:0}
+.timeline div{position:relative;padding:0 30px 26px 0;border-inline-start:2px solid rgba(201,184,255,.4);margin-inline-start:8px}
+.timeline div:before{content:"";position:absolute;inset-inline-start:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--magenta);box-shadow:0 0 16px var(--magenta)}
+.timeline b{color:var(--gold);display:block;margin-bottom:4px}
+.timeline p{color:var(--muted);line-height:1.8}
+.sky{position:relative;width:min(94vw,760px);height:340px}
+.wishstar{position:absolute;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle,#fff 0 18%,rgba(232,200,132,.85) 32%,transparent 68%);animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.25);opacity:1}}
+.wishtext{min-height:64px;font-size:clamp(19px,5.4vw,27px);line-height:1.9;color:var(--cream);max-width:600px}
+.letter{width:min(92vw,600px);background:linear-gradient(170deg,#fffaf0,#f6ead2);color:#332a4d;border-radius:18px;padding:34px 28px;text-align:right;line-height:2.1;font-size:clamp(17px,4.8vw,21px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.letter .sign{margin-top:16px;color:#8a5aa0;font-family:Naskh,serif;font-size:24px}
+.btn{display:inline-block;background:linear-gradient(120deg,var(--violet),var(--magenta));color:#fff;border:0;border-radius:999px;padding:16px 38px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;box-shadow:0 14px 36px rgba(255,79,163,.4);transition:transform .3s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.gold{background:linear-gradient(120deg,#c99b4a,var(--gold));color:#2a1f08;box-shadow:0 14px 36px rgba(232,200,132,.35)}
+.foot{color:var(--muted);font-size:14px;line-height:2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<canvas id="fx"></canvas>
+
+<section id="hero">
+  <div class="kicker">LAHZA · Happy New Year</div>
+  <button class="moon" id="moon" aria-label="القمر"></button>
+  <h1>تذكرة منتصف الليل</h1>
+  <p class="names serif">إلى <span data-name>ليلى</span>… من <span data-from>آدم</span></p>
+  <p class="lead">فيه قطر واحد بس بيعدي من سنة لسنة.<br>والتذكرة دي محجوزة باسمك انتي.</p>
+  <button class="ticket" id="ticket" aria-label="اختم التذكرة">
+    <span class="route"><span>2026</span><span class="arrow">← ✦ ←</span><span>2027</span></span>
+    <span class="meta"><span>الراكبة: <b data-name>ليلى</b></span><span>المقعد: جنب قلبي</span><span>00:00</span></span>
+    <span class="stamp">اتختمت ♥</span>
+  </button>
+  <p class="hint" id="ticketHint">دوسي على التذكرة عشان تتختم وتبدأ الرحلة</p>
+  <div class="scrollcue">⌄</div>
+</section>
+
+<section>
+  <div class="kicker reveal">العدّ التنازلي</div>
+  <h2 class="reveal">فاضل قد إيه على أول دقيقة<br>في السنة الجديدة؟</h2>
+  <div class="count reveal" dir="ltr">
+    <div><b id="cd-d">0</b><span>يوم</span></div>
+    <div><b id="cd-h">0</b><span>ساعة</span></div>
+    <div><b id="cd-m">0</b><span>دقيقة</span></div>
+    <div><b id="cd-s">0</b><span>ثانية</span></div>
+  </div>
+  <p class="lead reveal">كل ثانية بتعدي بتقربنا من سنة جديدة…<br>وأنا عايز أول وش أشوفه فيها يكون وشك.</p>
+</section>
+
+<section id="count">
+  <div class="kicker reveal">محطات السنة اللي فاتت</div>
+  <h2 class="reveal">ذكريات راكبة معانا القطر</h2>
+  <p class="lead reveal">دوسي على كل صورة… دي أماكن صوركم الحقيقية في نسختك.</p>
+  <div class="cards">
+    <button class="polaroid reveal"><span class="ph ph1">🌙</span><p data-mem="0">دوسي هنا…</p><small>محطة ١</small></button>
+    <button class="polaroid reveal"><span class="ph ph2">☕</span><p data-mem="1">دوسي هنا…</p><small>محطة ٢</small></button>
+    <button class="polaroid reveal"><span class="ph ph3">🎡</span><p data-mem="2">دوسي هنا…</p><small>محطة ٣</small></button>
+  </div>
+</section>
+
+<section id="memories">
+  <div class="kicker reveal">عداد الرحلة</div>
+  <div class="bigdays reveal" id="days">0</div>
+  <h2 class="reveal">يوم واحنا في نفس القطر</h2>
+  <div class="timeline reveal">
+    <div><b>أول محطة</b><p>اليوم اللي اتقابلنا فيه… ولسه فاكر ضحكتك أول مرة.</p></div>
+    <div><b>محطة في النص</b><p>أول مرة حسينا إن الموضوع مش صدفة، وإن الطريق مكمل.</p></div>
+    <div><b>النهاردة</b><p>بنودّع سنة وبنستقبل سنة… وانتِ لسه أحلى ما في الرحلة.</p></div>
+  </div>
+</section>
+
+<section id="days-sec">
+  <div class="kicker reveal">سماء الأمنيات</div>
+  <h2 class="reveal">اختاري نجمة…<br>وكل نجمة فيها أمنية ليكي</h2>
+  <div class="sky reveal" id="sky"></div>
+  <p class="wishtext" id="wishText">دوسي على أي نجمة بتلمع ✨</p>
+</section>
+
+<section id="wishes">
+  <div class="kicker reveal">جواب آخر السنة</div>
+  <h2 class="reveal">قبل ما القطر يتحرك…</h2>
+  <div class="letter reveal">
+    <p id="letterText"></p>
+    <p class="sign">— <span data-from>آدم</span></p>
+  </div>
+  <button class="btn reveal" id="letterBtn">افتحي الجواب 💌</button>
+</section>
+
+<section id="letter-sec">
+  <div class="kicker reveal">المحطة الجاية</div>
+  <h1 class="reveal">2027<br>واحنا سوا</h1>
+  <p class="lead reveal">كل سنة وانتِ طيبة يا <span data-name>ليلى</span>.<br>السنة دي مش هتبقى أحلى بالحظ… هتبقى أحلى عشان انتِ فيها.</p>
+  <button class="btn gold reveal" id="boom">شغّلي الألعاب النارية 🎆</button>
+  <p class="foot reveal">اتعملت بحب في <b>LAHZA لحظة</b> 💜</p>
+</section>
+
+<script>
+const CONFIG={name:"ليلى",from:"آدم",startDate:"2025-07-21",
+memories:["ليلة ما ضحكنا لحد ما نسينا الوقت… ولسه الضحكة دي عندي أغلى من أي صورة.","أول قهوة سوا، والكلام ما خلصش… حسينا إننا نعرف بعض من زمان.","يوم ما قررنا إن السنة الجاية هنحتفل واحنا أقرب من كده كمان."],
+wishes:["أمنيتي الأولى: ضحكتك ما تغيبش ولا يوم في السنة دي.","أمنيتي التانية: كل تعبك يتحول لفرحة تستاهليها.","أمنيتي التالتة: نفضل نختار بعض… كل سنة، وكل يوم."],
+letter:"يا ليلى، السنة دي علمتني إن أجمل حاجة مش الأماكن ولا الهدايا… أجمل حاجة إن فيه حد يشاركك الطريق. شكرًا على كل ضحكة، وكل مرة كنتي فيها جنبي من غير ما أطلب. السنة الجاية وعدي ليكي بسيط: هفضل أختارك، في كل محطة، وكل مرة."};
+document.querySelectorAll("[data-name]").forEach(e=>e.textContent=CONFIG.name);
+document.querySelectorAll("[data-from]").forEach(e=>e.textContent=CONFIG.from);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const low=(navigator.hardwareConcurrency||8)<=4;
+/* stars */
+const sc=document.getElementById("stars"),sx=sc.getContext("2d");let stars=[];
+function sizeStars(){sc.width=innerWidth;sc.height=innerHeight;const n=reduced?60:(low?90:180);stars=Array.from({length:n},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*1.6+.4,p:Math.random()*6.28}))}
+sizeStars();addEventListener("resize",sizeStars);
+(function drawStars(t){sx.clearRect(0,0,sc.width,sc.height);for(const s of stars){sx.globalAlpha=.45+.55*Math.abs(Math.sin(t/900+s.p));sx.fillStyle="#e9e2ff";sx.beginPath();sx.arc(s.x,s.y,s.r,0,6.28);sx.fill()}sx.globalAlpha=1;requestAnimationFrame(drawStars)})(0);
+/* fireworks */
+const fx=document.getElementById("fx"),fxc=fx.getContext("2d");let parts=[];
+function sizeFx(){fx.width=innerWidth;fx.height=innerHeight}sizeFx();addEventListener("resize",sizeFx);
+const COLORS=["#ff4fa3","#7c5cff","#e8c884","#7ae0ff","#ffffff"];
+function burst(x,y,n){n=n||(low?50:90);for(let i=0;i<n;i++){const a=Math.random()*6.28,v=2+Math.random()*5.5;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.6,life:1,c:COLORS[i%COLORS.length],r:1.6+Math.random()*2.2})}}
+(function drawFx(){fxc.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=.011;fxc.globalAlpha=Math.max(p.life,0);fxc.fillStyle=p.c;fxc.beginPath();fxc.arc(p.x,p.y,p.r,0,6.28);fxc.fill()}fxc.globalAlpha=1;requestAnimationFrame(drawFx)})();
+function fireworks(times){for(let i=0;i<times;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.45)),i*260)}
+/* ticket + moon */
+const ticket=document.getElementById("ticket");
+ticket.addEventListener("click",()=>{if(ticket.classList.contains("stamped"))return;ticket.classList.add("stamped");document.getElementById("ticketHint").textContent="اتختمت ♥ كمّلي نزول… الرحلة بدأت";const r=ticket.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,70)});
+document.getElementById("moon").addEventListener("click",e=>burst(e.clientX,e.clientY,60));
+document.getElementById("boom").addEventListener("click",()=>fireworks(7));
+/* countdown to next Jan 1 */
+function tick(){const now=new Date();let target=new Date(now.getFullYear()+1,0,1);let d=Math.max(0,target-now);const days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;cdD.textContent=days;cdH.textContent=String(h).padStart(2,"0");cdM.textContent=String(m).padStart(2,"0");cdS.textContent=String(s).padStart(2,"0")}
+const cdD=document.getElementById("cd-d"),cdH=document.getElementById("cd-h"),cdM=document.getElementById("cd-m"),cdS=document.getElementById("cd-s");tick();setInterval(tick,1000);
+/* memories */
+document.querySelectorAll(".polaroid").forEach((card,i)=>{card.addEventListener("click",()=>{const p=card.querySelector("p");p.textContent=CONFIG.memories[i];const r=card.getBoundingClientRect();burst(r.left+r.width/2,r.top+80,36)})});
+/* days counter */
+const daysEl=document.getElementById("days");let counted=false;
+function countDays(){if(counted)return;counted=true;const total=Math.max(0,Math.floor((Date.now()-new Date(CONFIG.startDate))/864e5));if(reduced){daysEl.textContent=total;return}const t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/1600);daysEl.textContent=Math.floor(total*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0)}
+/* wishes */
+const sky=document.getElementById("sky"),wishText=document.getElementById("wishText");
+const spots=[[12,18],[46,6],[80,22],[28,58],[64,52],[88,68],[8,78]];
+spots.forEach(([x,y],i)=>{const b=document.createElement("button");b.className="wishstar";b.style.left=x+"%";b.style.top=y+"%";b.style.animationDelay=(i*.35)+"s";b.setAttribute("aria-label","نجمة أمنية");b.addEventListener("click",e=>{wishText.textContent=CONFIG.wishes[i%CONFIG.wishes.length];burst(e.clientX,e.clientY,44)});sky.appendChild(b)});
+/* letter typewriter */
+let letterOpened=false;
+document.getElementById("letterBtn").addEventListener("click",function(){if(letterOpened)return;letterOpened=true;this.textContent="اتفتح 💜";const el=document.getElementById("letterText");if(reduced){el.textContent=CONFIG.letter;return}let i=0;const iv=setInterval(()=>{el.textContent=CONFIG.letter.slice(0,++i);if(i>=CONFIG.letter.length)clearInterval(iv)},34)});
+/* reveal + counter trigger */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");if(e.target===daysEl)countDays()}}),{threshold:.25});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

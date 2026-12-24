@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 260" width="140" height="260" role="img" aria-label="زجاجة فيها رسالة">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8FC9CF" stop-opacity=".62"/>
+      <stop offset=".16" stop-color="#EAFBF8" stop-opacity=".34"/>
+      <stop offset=".38" stop-color="#7FB8BE" stop-opacity=".22"/>
+      <stop offset=".62" stop-color="#4E8E99" stop-opacity=".30"/>
+      <stop offset=".84" stop-color="#CDEEEA" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#356E7A" stop-opacity=".62"/>
+    </linearGradient>
+    <linearGradient id="glassV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".82" stop-color="#0B3542" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0B3542" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9AE7E"/><stop offset=".22" stop-color="#EFE0BE"/>
+      <stop offset=".52" stop-color="#FBF1D8"/><stop offset=".8" stop-color="#E4CFA4"/>
+      <stop offset="1" stop-color="#B99B6B"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
+      <stop offset=".55" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="58%" r="55%">
+      <stop offset="0" stop-color="#8FE8E2" stop-opacity=".34"/>
+      <stop offset=".6" stop-color="#8FE8E2" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#8FE8E2" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="body"><path d="M57 30h26v38c0 7 4 10 9 14 7 6 10 13 10 24v82c0 15-11 26-26 26H64c-15 0-26-11-26-26v-82c0-11 3-18 10-24 5-4 9-7 9-14V30z"/></clipPath>
+  </defs>
+  <ellipse cx="70" cy="150" rx="62" ry="104" fill="url(#aura)"/>
+  <path d="M57 30h26v38c0 7 4 10 9 14 7 6 10 13 10 24v82c0 15-11 26-26 26H64c-15 0-26-11-26-26v-82c0-11 3-18 10-24 5-4 9-7 9-14V30z" fill="url(#glass)" stroke="#D9F4F1" stroke-opacity=".65" stroke-width="1.5"/>
+  <g clip-path="url(#body)">
+    <g transform="rotate(-6 70 162)">
+      <rect x="46" y="100" width="48" height="102" rx="7" fill="url(#paper)"/>
+      <ellipse cx="70" cy="100" rx="24" ry="7.5" fill="#F7EBCE"/>
+      <ellipse cx="70" cy="100" rx="15" ry="4.6" fill="none" stroke="#B99B6B" stroke-width="1.4" opacity=".75"/>
+      <ellipse cx="70" cy="100" rx="6.5" ry="2.1" fill="none" stroke="#A98F63" stroke-width="1.3" opacity=".8"/>
+      <path d="M54 122h32M54 134h32M54 146h25M54 158h32M54 170h21M54 182h28" stroke="#A98F63" stroke-width="1.7" opacity=".48" stroke-linecap="round"/>
+      <path d="M46 150h48" stroke="#B4503F" stroke-width="2.4" opacity=".85"/>
+      <path d="M70 150c-6-7-14-7-15-2-1 5 8 6 15 2zm0 0c6-7 14-7 15-2 1 5-8 6-15 2z" fill="#C25B47" opacity=".9"/>
+      <circle cx="70" cy="150" r="2.6" fill="#9E4232"/>
+      <rect x="46" y="100" width="48" height="102" rx="7" fill="none" stroke="#A98F63" stroke-width="1" opacity=".55"/>
+    </g>
+    <g fill="#EFFFFC">
+      <circle cx="50" cy="196" r="2.2" opacity=".5"/><circle cx="55" cy="178" r="1.5" opacity=".4"/>
+      <circle cx="92" cy="188" r="1.9" opacity=".45"/><circle cx="88" cy="166" r="1.3" opacity=".35"/>
+      <circle cx="63" cy="76" r="1.4" opacity=".4"/><circle cx="78" cy="58" r="1.1" opacity=".35"/>
+    </g>
+    <ellipse cx="70" cy="208" rx="30" ry="7" fill="#DFF7F3" opacity=".20"/>
+    <rect x="30" y="20" width="80" height="200" fill="url(#glassV)"/>
+    <path d="M46 90c-5 5-7 12-7 22v74c0 9 3 16 8 20-8-2-13-11-13-24v-74c0-11 5-18 12-18z" fill="url(#shine)" opacity=".55"/>
+    <rect x="60.5" y="36" width="4.6" height="34" rx="2.3" fill="url(#shine)" opacity=".65"/>
+    <ellipse cx="89" cy="128" rx="3.4" ry="30" fill="#FFFFFF" opacity=".20"/>
+    <ellipse cx="87" cy="196" rx="5.5" ry="15" fill="#FFFFFF" opacity=".14"/>
+  </g>
+  <rect x="53" y="21" width="34" height="13" rx="4.5" fill="#A9D8D6" fill-opacity=".5" stroke="#E4F8F5" stroke-opacity=".8" stroke-width="1.4"/>
+  <rect x="56" y="23.5" width="10" height="8" rx="3" fill="#FFFFFF" opacity=".45"/>
+  <path d="M57 44h26" stroke="#E4F8F5" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M57 68c4 5 8 8 13 8s9-3 13-8" fill="none" stroke="#E4F8F5" stroke-opacity=".28" stroke-width="1.6"/>
+  <path d="M98 74c.8 4.6 2.4 6.4 6.4 7.2-4 .8-5.6 2.6-6.4 7.2-.8-4.6-2.4-6.4-6.4-7.2 4-.8 5.6-2.6 6.4-7.2z" fill="#FFF6DC" opacity=".9"/>
+</svg>

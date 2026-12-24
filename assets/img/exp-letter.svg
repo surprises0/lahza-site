@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDFBF6"/><stop offset="1" stop-color="#F3E4DC"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="32%" r="62%"><stop offset="0" stop-color="#C5A46D" stop-opacity=".30"/><stop offset="1" stop-color="#C5A46D" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCC79B"/><stop offset="1" stop-color="#C5A46D"/></linearGradient>
+<linearGradient id="burg" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#541C35"/><stop offset="1" stop-color="#3E1226"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#F3E7DC"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#3E1226" flood-opacity=".18"/></filter>
+</defs>
+<rect width="640" height="420" fill="url(#bg)"/>
+<rect width="640" height="420" fill="url(#glow)"/>
+<rect x="14" y="14" width="612" height="392" rx="18" fill="none" stroke="#C5A46D" stroke-opacity=".42"/>
+<g transform="rotate(-4 320 210)" filter="url(#sh)"><rect x="196" y="86" width="248" height="260" rx="10" fill="url(#paper)" stroke="#C5A46D"/><path d="M232 136 h180" stroke="#C5A46D" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><path d="M232 162 h180" stroke="#C5A46D" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><path d="M232 188 h180" stroke="#C5A46D" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><path d="M232 214 h180" stroke="#C5A46D" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><path d="M232 240 h110" stroke="#C5A46D" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><path d="M392 322.0 C362.0 302.0 367.2 278.0 380.8 278.0 C388.0 278.0 391.2 283.2 392 286.4 C392.8 283.2 396.0 278.0 403.2 278.0 C416.8 278.0 422.0 302.0 392 322.0 Z" fill="none" stroke="#541C35" stroke-width="2" opacity="1"/></g><g transform="rotate(24 470 300)" filter="url(#sh)"><rect x="452" y="250" width="16" height="120" rx="8" fill="url(#burg)"/><path d="M452 250 l8 -26 l8 26 Z" fill="#DCC79B"/></g></svg>

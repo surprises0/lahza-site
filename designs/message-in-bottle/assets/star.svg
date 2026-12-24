@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+  <defs>
+    <radialGradient id="st" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFFBEF"/><stop offset=".42" stop-color="#F7E2AE"/>
+      <stop offset=".78" stop-color="#E8C078"/><stop offset="1" stop-color="#D9A94F" stop-opacity=".25"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F0D6A0" stop-opacity=".5"/><stop offset="1" stop-color="#F0D6A0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="22" cy="22" r="21" fill="url(#halo)"/>
+  <path d="M22 3c1.7 10.4 5.3 15.2 14.6 16.9C27.3 21.6 23.7 26.4 22 36.8 20.3 26.4 16.7 21.6 7.4 19.9 16.7 18.2 20.3 13.4 22 3z" fill="url(#st)"/>
+  <path d="M22 12c.9 4.9 2.6 7.1 6.9 7.9-4.3.8-6 3-6.9 7.9-.9-4.9-2.6-7.1-6.9-7.9 4.3-.8 6-3 6.9-7.9z" fill="#FFFDF4" opacity=".85"/>
+  <circle cx="22" cy="19.9" r="2.1" fill="#FFFFFF"/>
+  <path d="M35 30c.6 3.2 1.7 4.6 4.4 5.2-2.7.6-3.8 2-4.4 5.2-.6-3.2-1.7-4.6-4.4-5.2 2.7-.6 3.8-2 4.4-5.2z" fill="url(#st)" opacity=".8"/>
+</svg>

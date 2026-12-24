@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDFBF6"/><stop offset="1" stop-color="#F3DDE0"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="32%" r="62%"><stop offset="0" stop-color="#C5A46D" stop-opacity=".30"/><stop offset="1" stop-color="#C5A46D" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCC79B"/><stop offset="1" stop-color="#C5A46D"/></linearGradient>
+<linearGradient id="burg" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#541C35"/><stop offset="1" stop-color="#3E1226"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#F3E7DC"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#3E1226" flood-opacity=".18"/></filter>
+</defs>
+<rect width="640" height="440" fill="url(#bg)"/>
+<rect width="640" height="440" fill="url(#glow)"/>
+<rect x="14" y="14" width="612" height="412" rx="18" fill="none" stroke="#C5A46D" stroke-opacity=".42"/>
+<path d="M300 351.5 C142.5 246.5 169.8 120.49999999999999 241.2 120.49999999999999 C279.0 120.49999999999999 295.8 147.8 300 164.6 C304.2 147.8 321.0 120.49999999999999 358.8 120.49999999999999 C430.2 120.49999999999999 457.5 246.5 300 351.5 Z" fill="url(#burg)" stroke="" stroke-width="0" opacity="0.96"/><path d="M392 256.0 C302.0 196.0 317.6 124.0 358.4 124.0 C380.0 124.0 389.6 139.6 392 149.2 C394.4 139.6 404.0 124.0 425.6 124.0 C466.4 124.0 482.0 196.0 392 256.0 Z" fill="none" stroke="#C5A46D" stroke-width="2.4" opacity="0.95"/><path d="M170 141 L171.98 148.02 L179 150 L171.98 151.98 L170 159 L168.02 151.98 L161 150 L168.02 148.02 Z" fill="#C5A46D" opacity="0.85"/><path d="M470 293 L471.54 298.46 L477 300 L471.54 301.54 L470 307 L468.46 301.54 L463 300 L468.46 298.46 Z" fill="#C5A46D" opacity="0.7"/><path d="M420 104 L421.32 108.68 L426 110 L421.32 111.32 L420 116 L418.68 111.32 L414 110 L418.68 108.68 Z" fill="#C5A46D" opacity="0.6"/></svg>

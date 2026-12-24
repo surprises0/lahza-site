@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مبروك التخرج يا نور 🎓</title>
+<link rel="icon" href="img/1.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;overflow-x:hidden;min-height:100vh}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:48px 20px 36px}
+section{margin:34px 0}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.amb{position:fixed;bottom:-50px;z-index:1;pointer-events:none;opacity:.65;animation:rise linear infinite;will-change:transform}
+@keyframes rise{to{transform:translateY(-115vh) rotate(20deg)}}
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;cursor:pointer;transition:opacity .7s ease,visibility .7s}
+#gate.open{opacity:0;visibility:hidden}
+.gate-emoji{font-size:104px;animation:bounce 1.7s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+.btn{display:inline-block;border:none;font-family:inherit;font-weight:900;font-size:20px;padding:15px 40px;border-radius:999px;cursor:pointer;text-decoration:none;animation:pulse 1.9s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.btn:active{transform:scale(.95)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pol{perspective:700px;height:196px;cursor:pointer}
+.pol-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.pol.flip .pol-in{transform:rotateY(180deg)}
+.pol-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:10px;padding:9px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.pol-back{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:17px;line-height:1.8;padding:16px}
+.ph{height:132px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:38px;color:#fff;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.ph small{font-size:14px}
+.pol figcaption{text-align:center;font-weight:700;font-size:15px;margin-top:8px;color:#555}
+.custom{border-radius:26px;padding:28px 22px;text-align:center}
+.custom h3{font-size:27px;font-weight:900;margin-bottom:8px}
+.custom>p{font-size:17px;line-height:1.9;margin-bottom:18px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:right}
+.check{border-radius:16px;padding:14px;font-weight:800;font-size:16px;line-height:1.6}
+.check span{display:block;font-size:26px;margin-bottom:4px}
+.check small{display:block;font-weight:600;font-size:13.5px;opacity:.75}
+.cta{text-align:center}
+.secret{opacity:0;transform:translateY(16px) scale(.97);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.secret.show{opacity:1;transform:none;pointer-events:auto}
+footer{text-align:center;margin-top:40px;font-size:14.5px;line-height:1.9;opacity:.85}
+footer b{letter-spacing:3px}
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flip{perspective:700px;height:150px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;font-weight:900;font-size:18px}
+.ff small{font-weight:700;font-size:15px;line-height:1.7}
+.fb{transform:rotateY(180deg)}
+
+body{background:#06231a;color:#eafff3}
+#gate{background:radial-gradient(700px 520px at 50% 38%,#0d4a34,#06231a 72%)}
+#gate h2{font-size:36px;font-weight:900;color:#f6dd9a}#gate p{color:#bfe8d2;font-size:18px}
+#gate .btn{background:linear-gradient(135deg,#f6c453,#d98a1f);color:#241a02}
+.hero{text-align:center;padding-top:16px}
+.badge{display:inline-block;background:#f6c453;color:#241a02;font-weight:900;padding:7px 22px;border-radius:999px;transform:rotate(-2deg)}
+.poster{font-size:74px;font-weight:900;line-height:1.18;margin:16px 0 4px;text-transform:none}
+.poster .gold{color:#f6c453}
+.hero .sub{font-size:19px;color:#bfe8d2;font-weight:700;line-height:1.9}
+.marquee{overflow:hidden;border-top:2px solid #f6c453;border-bottom:2px solid #f6c453;padding:10px 0;margin:26px -20px 0;background:#0a3527}
+.marquee-in{display:inline-block;white-space:nowrap;font-weight:900;color:#f6dd9a;font-size:18px;animation:mq 16s linear infinite;will-change:transform}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.stat{background:#0a3527;border:1px solid #17604a;border-radius:20px;padding:20px 6px}
+.stat b{display:block;font-size:36px;font-weight:900;color:#f6c453;line-height:1.15}
+.stat span{font-size:14.5px;color:#bfe8d2;font-weight:700}
+.card{background:#0a3527;border:1px solid #17604a;border-radius:24px;padding:28px 24px}
+.card h3,.sec-title{font-size:29px;font-weight:900;color:#f6dd9a;text-align:center;margin-bottom:12px}
+.card p{font-size:18.5px;line-height:2.05;color:#dcf5e8}
+.game{text-align:center}
+#capBtn{font-size:96px;background:none;border:none;cursor:pointer;animation:bounce 2s ease-in-out infinite}
+#capCount{font-size:22px;font-weight:900;color:#f6c453}
+#capMsg{color:#bfe8d2;font-weight:700;min-height:30px;margin-top:6px}
+.diploma{perspective:800px;height:210px;cursor:pointer;max-width:440px;margin:0 auto}
+.dip-in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.diploma.on .dip-in{transform:rotateY(180deg)}
+.dip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px}
+.dip-front{background:linear-gradient(160deg,#fffaf0,#f3e5c3);color:#4a3421;border:3px double #b8860b}
+.dip-front .seal{font-size:52px}
+.dip-back{background:linear-gradient(160deg,#f6c453,#d98a1f);color:#241a02;transform:rotateY(180deg);font-weight:900;font-size:21px;line-height:1.9}
+.ff{background:#0a3527;border:1px solid #f6c453;color:#f6dd9a}
+.fb{background:linear-gradient(150deg,#f6c453,#d98a1f);color:#241a02}
+.pol-face{background:#0d3d2c}.pol figcaption{color:#bfe8d2}.pol-back{color:#f6dd9a}
+</style></head><body><canvas id="fx"></canvas><div class="amb" style="left:4%;font-size:15px;animation-duration:11.0s;animation-delay:0.0s">⭐</div><div class="amb" style="left:12%;font-size:21px;animation-duration:12.3s;animation-delay:-1.7s">🎉</div><div class="amb" style="left:20%;font-size:27px;animation-duration:13.6s;animation-delay:-3.4s">⭐</div><div class="amb" style="left:28%;font-size:33px;animation-duration:14.9s;animation-delay:-5.1s">🎉</div><div class="amb" style="left:36%;font-size:15px;animation-duration:16.2s;animation-delay:-6.8s">⭐</div><div class="amb" style="left:44%;font-size:21px;animation-duration:17.5s;animation-delay:-8.5s">🎉</div><div class="amb" style="left:52%;font-size:27px;animation-duration:18.8s;animation-delay:-10.2s">⭐</div><div class="amb" style="left:60%;font-size:33px;animation-duration:20.1s;animation-delay:-11.9s">🎉</div><div class="amb" style="left:68%;font-size:15px;animation-duration:21.4s;animation-delay:-13.6s">⭐</div><div class="amb" style="left:76%;font-size:21px;animation-duration:22.700000000000003s;animation-delay:-15.299999999999999s">🎉</div><div class="amb" style="left:84%;font-size:27px;animation-duration:24.0s;animation-delay:-17.0s">⭐</div><div class="amb" style="left:92%;font-size:33px;animation-duration:25.3s;animation-delay:-18.7s">🎉</div><div id="gate"><div class="gate-emoji">🎓</div><h2>في خبر كبير يا نور</h2><p>دوسي وافتحي المفاجأة</p><button class="btn">افتحي المفاجأة 🎉</button></div>
+<main>
+<section class="hero reveal"><span class="badge">🎓 دفعة النجاح</span>
+<div class="poster">رسميًا<br><span class="gold">خريجة</span><br>يا نور 🏆</div>
+<p class="sub">سنين من التعب والسهر خلصت،<br>والنهارده يوم حصادك يا بطلة</p>
+<div class="marquee"><div class="marquee-in">🎓 رسميًا خريجة ✦ يا نور ✦ فخورين بيكي ✦ مبروك التخرج ✦ 🎓 رسميًا خريجة ✦ يا نور ✦ فخورين بيكي ✦ مبروك التخرج ✦ 🎓 رسميًا خريجة ✦ يا نور ✦ فخورين بيكي ✦ مبروك التخرج ✦ </div></div></section>
+<section class="reveal"><div class="stats">
+<div class="stat"><b>4</b><span>سنين تعب</span></div>
+<div class="stat"><b>100+</b><span>ليلة سهر</span></div>
+<div class="stat"><b>∞</b><span>أحلام جاية</span></div></div></section>
+<section class="game reveal"><h3 class="sec-title">🎓 ارمي الكاب</h3>
+<button id="capBtn" aria-label="ارمي الكاب">🎓</button>
+<p id="capCount">رميتي الكاب 0 مرة</p><p id="capMsg">دوسي على الكاب وارميه في السما</p></section>
+<section class="card reveal"><h3>💌 كلمة من القلب</h3><p>مبروك يا نور، مبروك على كل ليلة سهرتيها وكل مرة تعبتي وكملتي. النهارده مش نهاية المشوار، دي أول خطوة في حكاية أكبر. فخور بيكي قد الدنيا، ومتأكد إن اللي جاي أحلى بكتير.</p></section>
+<section class="reveal"><h3 class="sec-title">📜 شهادتك</h3>
+<div class="diploma" id="diploma"><div class="dip-in">
+<div class="dip-face dip-front"><div class="seal">🏅</div><b style="font-size:23px">شهادة تقدير</b><span>تُمنح إلى: نور</span><small>دوسي واقلبي الشهادة</small></div>
+<div class="dip-face dip-back">بتقدير: امتياز في الإصرار 🌟<br>ومرتبة الشرف في قلوبنا ❤️</div>
+</div></div></section>
+<section class="reveal"><h3 class="sec-title">🌟 أحلامنا الجاية</h3><div class="flip-grid"><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">🚀</span>أول شغل<small>دوسي واقلبي</small></div><div class="ff fb"><small>شغل يليق بتعبك وطموحك</small></div></div></div><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">🌍</span>سفر وحكايات<small>دوسي واقلبي</small></div><div class="ff fb"><small>تشوفي الدنيا وترجعي تحكيلي</small></div></div></div><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">🏆</span>نجاح كبير<small>دوسي واقلبي</small></div><div class="ff fb"><small>اسمك يبقى علامة في مجالك</small></div></div></div><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">💖</span>فرحة دايمة<small>دوسي واقلبي</small></div><div class="ff fb"><small>قلبك دايمًا فرحان ومطمن</small></div></div></div></div></section>
+<section class="reveal"><h3 class="sec-title">📸 ذكريات المشوار</h3><div class="gallery"><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#17604a,#06231a)">🎓<small>صورتكم هنا 📸</small></div><figcaption>يوم التخرج</figcaption></div><div class="pol-face pol-back">أحلى يوم في المشوار</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#d98a1f,#7a4d08)">🏆<small>صورتكم هنا 📸</small></div><figcaption>لحظة الفخر</figcaption></div><div class="pol-face pol-back">فخور بيكي قد الدنيا</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#1d7a5c,#0a3527)">📚<small>صورتكم هنا 📸</small></div><figcaption>سنين المذاكرة</figcaption></div><div class="pol-face pol-back">تعبك مرحش على الفاضي</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#f6c453,#b8860b)">🎉<small>صورتكم هنا 📸</small></div><figcaption>الاحتفال</figcaption></div><div class="pol-face pol-back">فرحة تستاهليها</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#145c44,#083325)">🌟<small>صورتكم هنا 📸</small></div><figcaption>نجمتنا</figcaption></div><div class="pol-face pol-back">انتي نجمة الدفعة</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#c98f1d,#6b4a08)">❤️<small>صورتكم هنا 📸</small></div><figcaption>احنا</figcaption></div><div class="pol-face pol-back">جنبك في كل خطوة</div></div></figure></div></section>
+<section class="custom reveal" style="background:linear-gradient(160deg,#0a3527,#06231a)"><h3>✨ صفحتك بتتعمل مخصوص ليك</h3><p>النموذج اللي شايفه ده مجرد بداية، صفحتك الحقيقية بتتفصل على مقاس حكايتكم بالظبط:</p><div class="checks"><div class="check" style="background:#0d4533"><span>📸</span>صوركم الحقيقية<small>أحلى صور ليكم سوا بدل الصور التجريبية</small></div><div class="check" style="background:#0d4533"><span>💑</span>أسمائكم<small>اسمك واسم اللي بتحبه في كل مكان</small></div><div class="check" style="background:#0d4533"><span>💌</span>رسايل وكلام من قلبك<small>كلامك انت بصياغة حلوة تليق بمشاعرك</small></div><div class="check" style="background:#0d4533"><span>📅</span>تاريخكم المميز<small>عداد بيحسب أيامكم أو عدّاد تنازلي لمناسبتكم</small></div><div class="check" style="background:#0d4533"><span>🎵</span>أغنيتكم المفضلة<small>الأغنية اللي بتفكركم ببعض</small></div><div class="check" style="background:#0d4533"><span>🎨</span>ألوان على ذوقك<small>التصميم كله بيتظبط على ذوقكم</small></div></div></section>
+<section class="cta reveal"><div class="card secret show"><h3>🎉 آخر كلمة</h3><p style="text-align:center">مبروك يا خريجة، الدنيا كلها مستنياكي. وأنا أول واحد في صف المشجعين دايمًا ❤️</p></div></section>
+<footer><img loading="lazy" decoding="async" src="img/2.webp" alt="LAHZA" width="34" height="34" style="border-radius:9px;vertical-align:middle"> <b>LAHZA لحظة</b><br>مش مجرد هدية.. دي لحظة متتنسيش</footer>
+</main>
+<script>
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[],raf=null;
+function resize(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',resize);resize();
+const COLORS=['#f6c453','#2ecc71','#ffffff','#f6dd9a'];
+function burst(n,x,y){n=Math.min(n,70-parts.length);for(let i=0;i<n;i++)parts.push({x:x??Math.random()*cv.width,y:y??-16,vx:(Math.random()-.5)*6,vy:2+Math.random()*4,r:Math.random()*3.14,vr:(Math.random()-.5)*.25,s:5+Math.random()*7,c:COLORS[i%COLORS.length]});if(!raf)tick();}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+24);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);cx.restore();}if(parts.length){raf=requestAnimationFrame(tick)}else{raf=null;cx.clearRect(0,0,cv.width,cv.height)}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.pol,.flip').forEach(el=>el.addEventListener('click',()=>el.classList.toggle(el.classList.contains('pol')?'flip':'on')));
+document.getElementById('gate').addEventListener('click',function(){this.classList.add('open');burst(55);setTimeout(()=>burst(40),420);});
+
+let caps=0;const msgs={1:'أول رمية.. يلا كملي 🎉',10:'عشر رميات! الفرحة بتزيد',25:'25 مرة! دي فرحة دفعة كاملة',50:'50! انتي نجمة الاحتفال 🌟',100:'100 رمية! رسميًا أسطورة التخرج 🏆'};
+document.getElementById('capBtn').addEventListener('click',e=>{caps++;document.getElementById('capCount').textContent='رميتي الكاب '+caps+' مرة';if(msgs[caps])document.getElementById('capMsg').textContent=msgs[caps];burst(14,e.clientX,e.clientY);});
+document.getElementById('diploma').addEventListener('click',function(){this.classList.toggle('on')});
+
+</script>
+</body></html>

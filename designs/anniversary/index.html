@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ذكرى حب مفاجأة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --paper: #f7ead9;
+        --paper-2: #efdcC2;
+        --card: #fffaf1;
+        --ink: #43262e;
+        --ink-soft: #7a5560;
+        --wine: #8e2f45;
+        --wine-deep: #6d2136;
+        --gold: #b3852f;
+        --gold-soft: #d9b877;
+        --tape: rgba(217, 184, 119, .55);
+        --shadow: rgba(109, 33, 54, .22);
+        --line: rgba(142, 47, 69, .25);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #221319;
+          --paper-2: #2b1a21;
+          --card: #33202a;
+          --ink: #f6e7dd;
+          --ink-soft: #d3aebc;
+          --wine: #e58aa0;
+          --wine-deep: #c95f7e;
+          --gold: #d9b877;
+          --gold-soft: #a8834a;
+          --tape: rgba(217, 184, 119, .35);
+          --shadow: rgba(0, 0, 0, .45);
+          --line: rgba(229, 138, 160, .3);
+        }
+      }
+      html { scroll-behavior: smooth; }
+      html, body { min-height: 100dvh; }
+      body {
+        margin: 0;
+        font-family: "Tajawal", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 20%, rgba(179, 133, 47, .10), transparent 40%),
+          radial-gradient(circle at 85% 75%, rgba(142, 47, 69, .12), transparent 45%),
+          var(--paper);
+        overflow-x: hidden;
+      }
+      .ruqaa { font-family: "Aref Ruqaa", serif; }
+
+      /* ---------- غلاف الألبوم ---------- */
+      #cover {
+        position: fixed; inset: 0; z-index: 50;
+        display: flex; align-items: center; justify-content: center;
+        background:
+          radial-gradient(circle at 50% 35%, rgba(179, 133, 47, .18), transparent 55%),
+          var(--paper-2);
+        padding: 1.25rem;
+        transition: opacity .8s ease, visibility .8s;
+      }
+      #cover.opened { opacity: 0; visibility: hidden; pointer-events: none; }
+      .album {
+        width: min(92vw, 400px);
+        background: linear-gradient(150deg, var(--wine-deep), var(--wine) 55%, var(--wine-deep));
+        border-radius: 10px 22px 22px 10px;
+        box-shadow: 0 30px 60px var(--shadow), inset 0 0 0 2px rgba(217,184,119,.5), inset 0 0 60px rgba(0,0,0,.25);
+        padding: 2.4rem 1.6rem 2rem;
+        text-align: center;
+        color: #fdf3e3;
+        position: relative;
+        transform-origin: right center;
+      }
+      #cover.opened .album { animation: openBook 1s ease forwards; }
+      @keyframes openBook {
+        0% { transform: perspective(1200px) rotateY(0); }
+        100% { transform: perspective(1200px) rotateY(28deg) translateX(-30px); opacity: .4; }
+      }
+      .album::before {
+        content: ""; position: absolute; inset: 12px;
+        border: 1.5px dashed rgba(217, 184, 119, .65); border-radius: 6px 16px 16px 6px;
+        pointer-events: none;
+      }
+      .album .spine {
+        position: absolute; top: 0; bottom: 0; right: 14px; width: 3px;
+        background: rgba(0,0,0,.25); border-radius: 2px;
+      }
+      .album .cover-heart { font-size: 3rem; color: var(--gold-soft); line-height: 1; animation: beat 1.6s ease-in-out infinite; display: inline-block; }
+      @keyframes beat { 0%,100% { transform: scale(1); } 25% { transform: scale(1.15); } 45% { transform: scale(1.02); } 60% { transform: scale(1.12); } }
+      .album h1 { font-family: "Aref Ruqaa", serif; font-size: 2.5rem; margin: .6rem 0 .2rem; font-weight: 700; }
+      .album .names { font-size: 1.25rem; font-weight: 700; color: var(--gold-soft); margin: .2rem 0 .4rem; }
+      .album .sub { font-size: 1rem; opacity: .9; margin: 0 0 1.6rem; line-height: 1.9; }
+      #openBtn {
+        font-family: "Tajawal", sans-serif; font-size: 1.1rem; font-weight: 800;
+        background: var(--gold-soft); color: #4a2c14; border: none; cursor: pointer;
+        padding: .7rem 2rem; border-radius: 999px; min-height: 3rem;
+        box-shadow: 0 8px 20px rgba(0,0,0,.3);
+        transition: transform .2s ease;
+      }
+      #openBtn:active { transform: scale(.96); }
+
+      /* ---------- التخطيط العام ---------- */
+      main { max-width: 1060px; margin: 0 auto; padding: 0 1rem 3rem; display: none; }
+      main.show { display: block; animation: fadeIn 1s ease; }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      section { margin-top: 3.5rem; }
+      .sec-title {
+        font-family: "Aref Ruqaa", serif; font-size: 2rem; text-align: center;
+        color: var(--wine); margin: 0 0 .4rem;
+      }
+      .sec-sub { text-align: center; color: var(--ink-soft); margin: 0 auto 1.8rem; max-width: 34rem; line-height: 1.9; font-size: 1.02rem; }
+
+      /* ---------- الترحيب والعدّاد ---------- */
+      .hero { text-align: center; padding-top: 2.6rem; }
+      .hero .date-chip {
+        display: inline-block; border: 1.5px solid var(--gold); color: var(--gold);
+        border-radius: 999px; padding: .3rem 1.1rem; font-weight: 700; font-size: .95rem;
+        background: var(--card);
+      }
+      .hero h2 { font-family: "Aref Ruqaa", serif; font-size: clamp(2.1rem, 7vw, 3.2rem); color: var(--wine); margin: .9rem 0 .3rem; line-height: 1.5; }
+      .hero p { color: var(--ink-soft); font-size: 1.1rem; line-height: 2; max-width: 36rem; margin: 0 auto; }
+      .counter {
+        margin: 2rem auto 0; max-width: 640px;
+        background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: 0 14px 34px var(--shadow);
+        padding: 1.4rem 1rem 1.2rem; position: relative;
+      }
+      .counter::before, .counter::after {
+        content: ""; position: absolute; width: 92px; height: 26px; background: var(--tape);
+        top: -13px; transform: rotate(-4deg); border-radius: 2px;
+      }
+      .counter::before { right: 36px; }
+      .counter::after { left: 36px; transform: rotate(5deg); }
+      .counter .big {
+        font-size: clamp(3rem, 12vw, 4.4rem); font-weight: 800; color: var(--wine);
+        line-height: 1.1; font-variant-numeric: tabular-nums;
+      }
+      .counter .big-label { font-weight: 700; font-size: 1.05rem; margin-top: .1rem; }
+      .counter .stats { display: flex; justify-content: center; gap: 1.6rem; flex-wrap: wrap; margin-top: 1rem; border-top: 1px dashed var(--line); padding-top: 1rem; }
+      .counter .stat b { display: block; font-size: 1.35rem; color: var(--gold); font-variant-numeric: tabular-nums; }
+      .counter .stat span { font-size: .88rem; color: var(--ink-soft); }
+
+      /* ---------- البولارويد ---------- */
+      .grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+      @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; gap: 2.4rem; } }
+      .polaroid-scene { perspective: 1200px; }
+      .polaroid {
+        position: relative; width: 100%; aspect-ratio: 4 / 4.6;
+        transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.3,1);
+        cursor: pointer; background: none; border: none; padding: 0; font-family: inherit;
+        text-align: inherit; display: block;
+      }
+      .tilt-l .polaroid { --tilt: -2.2deg; }
+      .tilt-r .polaroid { --tilt: 2.2deg; }
+      .polaroid { transform: rotate(var(--tilt, 0deg)); }
+      .polaroid.flipped { transform: rotate(0deg) rotateY(180deg); }
+      .face {
+        position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        border-radius: 6px; overflow: hidden;
+        box-shadow: 0 16px 36px var(--shadow);
+      }
+      .face.front { background: #fffdf8; padding: 12px 12px 0; display: flex; flex-direction: column; }
+      @media (prefers-color-scheme: dark) { .face.front { background: #efe3d2; } }
+      .face.front img { width: 100%; flex: 1; min-height: 0; object-fit: cover; border-radius: 3px; display: block; }
+      .face.front .cap {
+        font-family: "Aref Ruqaa", serif; color: #4a2f38; text-align: center;
+        padding: .55rem .2rem .7rem; font-size: 1.12rem; line-height: 1.6;
+      }
+      .face.front .cap small { display: block; font-family: "Tajawal", sans-serif; font-size: .8rem; color: #8a6672; font-weight: 500; }
+      .tape-bit {
+        position: absolute; top: -12px; right: 50%; transform: translateX(50%) rotate(-3deg);
+        width: 110px; height: 28px; background: var(--tape); border-radius: 2px; z-index: 3;
+        box-shadow: 0 2px 5px rgba(0,0,0,.12);
+      }
+      .face.back {
+        transform: rotateY(180deg);
+        background:
+          repeating-linear-gradient(to bottom, transparent 0 30px, var(--line) 30px 31px),
+          var(--card);
+        padding: 2.2rem 1.5rem 1.4rem;
+        display: flex; flex-direction: column; justify-content: center;
+      }
+      .face.back h3 { font-family: "Aref Ruqaa", serif; color: var(--wine); margin: 0 0 .6rem; font-size: 1.45rem; }
+      .face.back p { margin: 0; line-height: 2.05; font-size: 1rem; color: var(--ink); }
+      .face.back .when { margin-top: .9rem; color: var(--gold); font-weight: 700; font-size: .92rem; }
+      .flip-hint { text-align: center; color: var(--ink-soft); font-size: .9rem; margin-top: .7rem; }
+
+      /* ---------- الرسالة ---------- */
+      .letter-wrap { max-width: 680px; margin: 0 auto; text-align: center; }
+      #letterBtn {
+        font-family: "Tajawal", sans-serif; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+        background: var(--wine); color: #fff7ea; border: none; border-radius: 999px;
+        padding: .7rem 2rem; min-height: 3rem; box-shadow: 0 10px 24px var(--shadow);
+        transition: transform .2s ease, opacity .3s;
+      }
+      #letterBtn:active { transform: scale(.96); }
+      #letterBtn.gone { opacity: 0; pointer-events: none; height: 0; min-height: 0; padding: 0; margin: 0; overflow: hidden; }
+      .letter {
+        display: none; text-align: start; margin-top: 1.4rem;
+        background:
+          repeating-linear-gradient(to bottom, transparent 0 33px, var(--line) 33px 34px),
+          var(--card);
+        border: 1px solid var(--line); border-radius: 10px;
+        box-shadow: 0 16px 36px var(--shadow);
+        padding: 2rem 1.6rem 1.6rem; position: relative;
+      }
+      .letter.show { display: block; animation: unfold .7s ease; }
+      @keyframes unfold { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+      .letter::before {
+        content: ""; position: absolute; top: -13px; right: 50%; transform: translateX(50%) rotate(2deg);
+        width: 120px; height: 26px; background: var(--tape); border-radius: 2px;
+      }
+      .letter .to { font-family: "Aref Ruqaa", serif; color: var(--wine); font-size: 1.4rem; margin: 0 0 .8rem; }
+      .letter .body { line-height: 2.1; font-size: 1.05rem; white-space: pre-line; min-height: 11rem; margin: 0; }
+      .letter .sign { font-family: "Aref Ruqaa", serif; color: var(--wine); font-size: 1.3rem; margin: 1rem 0 0; opacity: 0; transition: opacity .6s; }
+      .letter .sign.show { opacity: 1; }
+      .cursor { display: inline-block; width: 2px; height: 1em; background: var(--wine); vertical-align: -2px; animation: blink .8s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      /* ---------- الختام ---------- */
+      .finale { text-align: center; padding-bottom: 1rem; }
+      .finale h2 { font-family: "Aref Ruqaa", serif; font-size: clamp(1.9rem, 6vw, 2.6rem); color: var(--wine); margin: 0 0 .5rem; line-height: 1.6; }
+      .finale p { color: var(--ink-soft); line-height: 2; max-width: 32rem; margin: 0 auto 1.6rem; font-size: 1.05rem; }
+      #heartBtn {
+        position: relative; width: 120px; height: 120px; border-radius: 50%; cursor: pointer;
+        border: 2px solid var(--gold); background: var(--card);
+        box-shadow: 0 14px 30px var(--shadow);
+        font-size: 3.2rem; color: var(--wine); line-height: 1;
+        transition: transform .15s ease;
+      }
+      #heartBtn:active { transform: scale(.9); }
+      #heartCount { margin-top: 1rem; font-weight: 700; color: var(--gold); font-size: 1.05rem; min-height: 1.6em; }
+      .burst-heart { position: fixed; z-index: 60; pointer-events: none; color: var(--wine); animation: floatUp 1.6s ease-out forwards; }
+      @keyframes floatUp {
+        0% { transform: translateY(0) scale(.6) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-46vh) scale(1.25) rotate(24deg); opacity: 0; }
+      }
+      .petal {
+        position: fixed; top: -4vh; z-index: 55; pointer-events: none;
+        background: var(--wine); opacity: .75;
+        border-radius: 80% 0 80% 0;
+        animation: petalFall linear forwards;
+      }
+      @keyframes petalFall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(340deg); }
+      }
+      footer { text-align: center; color: var(--ink-soft); font-size: .9rem; margin-top: 3.5rem; }
+      footer .brand { font-weight: 800; color: var(--wine); }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- غلاف الألبوم -->
+    <div id="cover" role="dialog" aria-label="غلاف ألبوم الذكريات">
+      <div class="album">
+        <span class="spine"></span>
+        <span class="cover-heart">♥</span>
+        <h1>ألبوم ذكرياتنا</h1>
+        <p class="names">كريم &nbsp;♥&nbsp; ريم</p>
+        <p class="sub">سنتين من الضحك والحكايات الحلوة…<br />جمعتهملك هنا، صفحة صفحة.</p>
+        <button id="openBtn" type="button">افتحي الألبوم</button>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- الترحيب والعدّاد -->
+      <div class="hero">
+        <span class="date-chip">ذكرى سنتين مع بعض</span>
+        <h2 class="ruqaa">كل سنة وانتي حكايتي المفضلة</h2>
+        <p>من أول مرة شفتك فيها وأنا عارف إن الأيام الجاية هتبقى مختلفة… وعدّت سنتين، وكل يوم فيهم كان بيأكدلي إني اخترت صح.</p>
+        <div class="counter" id="counterBox">
+          <div class="big" id="daysNum">٠</div>
+          <div class="big-label">يوم مع بعض… ولسه بعدّ</div>
+          <div class="stats">
+            <div class="stat"><b id="weeksNum">٠</b><span>أسبوع</span></div>
+            <div class="stat"><b id="hoursNum">٠</b><span>ساعة</span></div>
+            <div class="stat"><b>∞</b><span>ضحكة من القلب</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- الذكريات -->
+      <section aria-label="ذكرياتنا">
+        <h2 class="sec-title">صفحات من حكايتنا</h2>
+        <p class="sec-sub">كل صورة وراها حكاية… دوسي على أي صورة عشان تقلبيها وتقرأي اللي وراها.</p>
+        <div class="grid">
+          <div class="polaroid-scene tilt-l">
+            <button class="polaroid" type="button" aria-label="ذكرى أول قهوة — دوسي لقلب الصورة">
+              <span class="tape-bit"></span>
+              <span class="face front">
+                <img loading="lazy" decoding="async" src="img/1.webp" alt="رسمة لفنجانين قهوة على شكل قلب وورد على ترابيزة جنب شباك" />
+                <span class="cap">أول قهوة<small>البداية كانت من هنا</small></span>
+              </span>
+              <span class="face back">
+                <h3>أول قهوة</h3>
+                <p>قعدنا «نص ساعة» واتكلمنا تلات ساعات. كنت متوتر ووقعت المعلقة مرتين، وانتي ضحكتي بدل ما تتضايقي… من اليوم ده وأنا عارف إن ضحكتك دي هتبقى صوت بيتي.</p>
+                <span class="when">أول صفحة في الألبوم</span>
+              </span>
+            </button>
+            <p class="flip-hint">دوسي على الصورة عشان تقلبيها ↺</p>
+          </div>
+
+          <div class="polaroid-scene tilt-r">
+            <button class="polaroid" type="button" aria-label="ذكرى يوم المطر — دوسي لقلب الصورة">
+              <span class="tape-bit"></span>
+              <span class="face front">
+                <img loading="lazy" decoding="async" src="img/2.webp" alt="رسمة لاتنين ماشيين تحت شمسية حمرا واحدة في المطر" />
+                <span class="cap">يوم المطر<small>شمسية واحدة وقلبين</small></span>
+              </span>
+              <span class="face back">
+                <h3>يوم المطر</h3>
+                <p>المطر نزل فجأة ومعاناش غير شمسية واحدة صغيرة. فضلنا ماشيين لازقين في بعض وهدومنا اتبلت من بره، بس اليوم ده من أقرب الأيام لقلبي… عشان عرفت إن أي عاصفة هتعدي طول ما احنا تحت سقف واحد.</p>
+                <span class="when">شتا سنتنا الأولى</span>
+              </span>
+            </button>
+            <p class="flip-hint">دوسي على الصورة عشان تقلبيها ↺</p>
+          </div>
+
+          <div class="polaroid-scene tilt-r">
+            <button class="polaroid" type="button" aria-label="ذكرى غروب البحر — دوسي لقلب الصورة">
+              <span class="tape-bit"></span>
+              <span class="face front">
+                <img loading="lazy" decoding="async" src="img/3.webp" alt="رسمة لاتنين قاعدين قدام غروب الشمس على البحر ماسكين إيدين بعض" />
+                <span class="cap">غروب البحر<small>أول سفرية لينا</small></span>
+              </span>
+              <span class="face back">
+                <h3>غروب البحر</h3>
+                <p>أول سفرية سوا. قعدنا ساكتين قدام الغروب ومكنش ناقصنا كلام… الشمس كانت بتغيب، وأنا كنت بفكر إن كل غروب جاي عايز أشوفه وانتي جنبي كده بالظبط.</p>
+                <span class="when">صيفنا اللي مش هيتنسي</span>
+              </span>
+            </button>
+            <p class="flip-hint">دوسي على الصورة عشان تقلبيها ↺</p>
+          </div>
+
+          <div class="polaroid-scene tilt-l">
+            <button class="polaroid" type="button" aria-label="ذكرى ليلة النجوم — دوسي لقلب الصورة">
+              <span class="tape-bit"></span>
+              <span class="face front">
+                <img loading="lazy" decoding="async" src="img/4.webp" alt="رسمة لاتنين نايمين على بطانية بيبصوا للنجوم وشهاب عابر في السما" />
+                <span class="cap">ليلة النجوم<small>الأمنية اللي اتحققت</small></span>
+              </span>
+              <span class="face back">
+                <h3>ليلة النجوم</h3>
+                <p>عدّى شهاب في السما وقولتيلي «اتمنى أمنية». ممقولتلكيش أنا اتمنيت إيه… بس بيني وبينك، أنا اتمنيتك انتي، وكل سنة بتعدي بتأكدلي إن الأمنية اتحققت.</p>
+                <span class="when">ليلة مش هتتكرر غير معاكي</span>
+              </span>
+            </button>
+            <p class="flip-hint">دوسي على الصورة عشان تقلبيها ↺</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- الرسالة -->
+      <section aria-label="رسالة الذكرى">
+        <h2 class="sec-title">رسالة ليكي في يومنا</h2>
+        <p class="sec-sub">كتبتهالك من قلبي… افتحيها على مهلك.</p>
+        <div class="letter-wrap">
+          <button id="letterBtn" type="button">افتحي الرسالة 💌</button>
+          <div class="letter" id="letter">
+            <p class="to">إلى ريم… نصّي الحلو،</p>
+            <p class="body" id="letterBody"></p>
+            <p class="sign" id="letterSign">— كريم، اللي بيحبك أكتر من إمبارح</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- الختام -->
+      <section class="finale" aria-label="الختام">
+        <h2 class="ruqaa">ولسه الحكاية في أولها…</h2>
+        <p>سنتين عدّوا زي الحلم، واللي جاي أحلى بإذن الله. كل ما تدوسي على القلب ده، اعتبريها «بحبك» جديدة مني ليكي.</p>
+        <button id="heartBtn" type="button" aria-label="دوسي عشان بحبك جديدة">♥</button>
+        <div id="heartCount" aria-live="polite"></div>
+      </section>
+
+      <footer>اتعملت بحب بواسطة <span class="brand"><img loading="lazy" decoding="async" src="img/5.webp" alt="LAHZA" width="26" height="26" style="border-radius:7px;vertical-align:middle"> LAHZA لحظة</span> ♥</footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var AR = "٠١٢٣٤٥٦٧٨٩";
+        function arNum(n) {
+          return String(n).replace(/\d/g, function (d) { return AR[+d]; });
+        }
+        function grouped(n) {
+          return arNum(n.toLocaleString("en-US")).replace(/,/g, "٬");
+        }
+
+        /* ---------- الموسيقى (WebAudio — لحن بيانو هادي، من غير أي زرار) ---------- */
+        var audioCtx = null, musicTimer = null;
+        function note(freq, t, dur, vol) {
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = "sine"; o.frequency.value = freq;
+          var o2 = audioCtx.createOscillator(), g2 = audioCtx.createGain();
+          o2.type = "triangle"; o2.frequency.value = freq * 2;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(vol, t + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          g2.gain.setValueAtTime(0, t);
+          g2.gain.linearRampToValueAtTime(vol * 0.25, t + 0.03);
+          g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.7);
+          o.connect(g); g.connect(audioCtx.destination);
+          o2.connect(g2); g2.connect(audioCtx.destination);
+          o.start(t); o.stop(t + dur + 0.1);
+          o2.start(t); o2.stop(t + dur + 0.1);
+        }
+        // لحن رومانسي هادي (تقدّم وتري دافئ مع لحن بسيط)
+        var chords = [
+          [261.63, 329.63, 392.00],  // C
+          [220.00, 261.63, 329.63],  // Am
+          [174.61, 220.00, 261.63],  // F
+          [196.00, 246.94, 293.66]   // G
+        ];
+        var melody = [523.25, 587.33, 659.25, 587.33, 523.25, 493.88, 440.00, 493.88];
+        function playBar(i) {
+          if (!audioCtx) return;
+          var t = audioCtx.currentTime + 0.05;
+          var ch = chords[i % 4];
+          for (var j = 0; j < ch.length; j++) note(ch[j], t, 3.4, 0.05);
+          note(ch[0] / 2, t, 3.4, 0.07);
+          note(melody[(i * 2) % melody.length], t + 0.1, 1.4, 0.045);
+          note(melody[(i * 2 + 1) % melody.length], t + 1.7, 1.4, 0.045);
+        }
+        function startMusic() {
+          if (audioCtx) { if (audioCtx.state === "suspended") audioCtx.resume(); return; }
+          try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          } catch (e) { return; }
+          var bar = 0;
+          playBar(bar++);
+          musicTimer = setInterval(function () { playBar(bar++); }, 3400);
+        }
+
+        /* ---------- فتح الألبوم ---------- */
+        var cover = document.getElementById("cover");
+        var main = document.getElementById("main");
+        var counterStarted = false;
+        document.getElementById("openBtn").addEventListener("click", function () {
+          startMusic();
+          cover.classList.add("opened");
+          main.classList.add("show");
+          document.body.style.overflow = "";
+          spawnPetals();
+          setTimeout(startCounter, 500);
+          setTimeout(function () { cover.style.display = "none"; }, 1000);
+        });
+        document.body.style.overflow = "hidden";
+
+        function spawnPetals() {
+          if (reduced) return;
+          for (var i = 0; i < 26; i++) {
+            var p = document.createElement("span");
+            p.className = "petal";
+            var s = 8 + Math.random() * 10;
+            p.style.width = s + "px"; p.style.height = s + "px";
+            p.style.left = (Math.random() * 100) + "vw";
+            p.style.animationDuration = (2.6 + Math.random() * 2.4) + "s";
+            p.style.animationDelay = (Math.random() * 0.9) + "s";
+            document.body.appendChild(p);
+            (function (el) { setTimeout(function () { el.remove(); }, 6500); })(p);
+          }
+        }
+
+        /* ---------- عدّاد الأيام ---------- */
+        function animateNum(el, target, dur, fmt) {
+          if (reduced) { el.textContent = fmt(target); return; }
+          var start = null;
+          function step(ts) {
+            if (!start) start = ts;
+            var k = Math.min((ts - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - k, 3);
+            el.textContent = fmt(Math.round(target * eased));
+            if (k < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+        function startCounter() {
+          if (counterStarted) return;
+          counterStarted = true;
+          animateNum(document.getElementById("daysNum"), 730, 1800, arNum);
+          animateNum(document.getElementById("weeksNum"), 104, 1800, arNum);
+          animateNum(document.getElementById("hoursNum"), 17520, 1800, grouped);
+        }
+
+        /* ---------- قلب البولارويد ---------- */
+        var polas = document.querySelectorAll(".polaroid");
+        for (var i = 0; i < polas.length; i++) {
+          polas[i].addEventListener("click", function () {
+            this.classList.toggle("flipped");
+          });
+        }
+
+        /* ---------- الرسالة (آلة كاتبة) ---------- */
+        var letterText = "سنتين يا ريم… سنتين وانتي أول حاجة بفكر فيها لما أصحى، وآخر حاجة بدعي بيها قبل ما أنام.\n\nشكراً على كل مرة ضحكتيني وأنا مضايق، وعلى كل مرة سكتّي وسمعتيني للآخر، وعلى إنك اخترتيني كل يوم من أول وجديد.\n\nوعدي ليكي النهارده: هفضل أجمع ذكرياتنا كده، صفحة ورا صفحة، لحد ما الألبوم يبقى قدّ العمر كله… وبرضه مش هيكفيكي.";
+        var letterBtn = document.getElementById("letterBtn");
+        var letter = document.getElementById("letter");
+        var letterBody = document.getElementById("letterBody");
+        var letterSign = document.getElementById("letterSign");
+        letterBtn.addEventListener("click", function () {
+          letterBtn.classList.add("gone");
+          letter.classList.add("show");
+          if (reduced) {
+            letterBody.textContent = letterText;
+            letterSign.classList.add("show");
+            return;
+          }
+          var cursor = document.createElement("span");
+          cursor.className = "cursor";
+          letterBody.appendChild(cursor);
+          var idx = 0;
+          var iv = setInterval(function () {
+            idx++;
+            letterBody.textContent = letterText.slice(0, idx);
+            letterBody.appendChild(cursor);
+            if (idx >= letterText.length) {
+              clearInterval(iv);
+              cursor.remove();
+              letterSign.classList.add("show");
+            }
+          }, 34);
+        });
+
+        /* ---------- قلب الختام ---------- */
+        var heartBtn = document.getElementById("heartBtn");
+        var heartCount = document.getElementById("heartCount");
+        var loves = 0;
+        var phrases = ["بحبك", "بحبك أوي", "وحشتيني ولو قدامي", "انتي أحلى صدفة", "ربنا يخليكي ليا", "بحبك قدّ الذكريات دي كلها وزيادة"];
+        heartBtn.addEventListener("click", function () {
+          loves++;
+          heartCount.textContent = phrases[(loves - 1) % phrases.length] + " — " + arNum(loves) + (loves === 1 ? " مرة" : loves === 2 ? " مرتين" : " مرات") + " لحد دلوقتي ♥";
+          if (reduced) return;
+          var r = heartBtn.getBoundingClientRect();
+          for (var i = 0; i < 7; i++) {
+            var h = document.createElement("span");
+            h.className = "burst-heart";
+            h.textContent = "♥";
+            h.style.left = (r.left + r.width / 2 - 12 + (Math.random() * 90 - 45)) + "px";
+            h.style.top = (r.top + 10) + "px";
+            h.style.fontSize = (16 + Math.random() * 22) + "px";
+            h.style.animationDelay = (Math.random() * 0.25) + "s";
+            if (Math.random() > 0.5) h.style.color = "var(--gold)";
+            document.body.appendChild(h);
+            (function (el) { setTimeout(function () { el.remove(); }, 2200); })(h);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

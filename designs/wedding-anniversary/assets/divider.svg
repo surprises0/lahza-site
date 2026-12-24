@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 30" width="200" height="30" aria-hidden="true">
+  <defs>
+    <linearGradient id="gdL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B08A3E" stop-opacity="0"/><stop offset="1" stop-color="#B08A3E"/>
+    </linearGradient>
+    <linearGradient id="gdR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B08A3E"/><stop offset="1" stop-color="#B08A3E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gdGem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6DC"/><stop offset="1" stop-color="#DCC28B"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 15h64" stroke="url(#gdL)" stroke-width="1"/>
+  <path d="M132 15h64" stroke="url(#gdR)" stroke-width="1"/>
+  <circle cx="76" cy="15" r="1.7" fill="#B08A3E" opacity=".75"/>
+  <circle cx="124" cy="15" r="1.7" fill="#B08A3E" opacity=".75"/>
+  <path d="M100 21.5c-4.6-3.4-8-6-8-9.6 0-2.9 2.2-4.9 4.7-4.9 1.4 0 2.6.7 3.3 1.8.7-1.1 1.9-1.8 3.3-1.8 2.5 0 4.7 2 4.7 4.9 0 3.6-3.4 6.2-8 9.6z" fill="url(#gdGem)" stroke="#B08A3E" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M95.5 9.5c.8-.6 2-.5 2.8.3" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".9"/>
+</svg>

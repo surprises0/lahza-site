@@ -1,0 +1,73 @@
+/* ==========================================================================
+   LAHZA — the gift page a recipient opens
+   ========================================================================== */
+.gift-page{min-height:100dvh;display:flex;flex-direction:column}
+.gift-top{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 18px 6px;
+}
+.gift-brand{display:inline-flex;align-items:baseline;gap:6px;text-decoration:none;color:var(--burgundy)}
+.gift-brand .brand-latin{font-size:1.02rem}
+.gift-brand span:last-child{font-family:var(--font-head);font-size:.85rem;color:var(--gold)}
+.gift-lang{
+  border:1px solid var(--line);background:transparent;color:var(--charcoal);
+  border-radius:999px;padding:6px 12px;font-family:var(--font-head);font-weight:700;font-size:.78rem;cursor:pointer;
+}
+.gift-lang:hover{border-color:var(--burgundy);color:var(--burgundy)}
+
+.gift-main{position:relative;z-index:1;flex:1;padding:10px 18px 28px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.gift-card{
+  width:100%;max-width:520px;background:var(--white);border:1px solid var(--line);
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow-md);
+  animation:giftIn .5s var(--ease);
+}
+@keyframes giftIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gift-art{background:var(--rose-soft);line-height:0}
+.gift-art img{width:100%;height:auto;display:block;aspect-ratio:640/420;object-fit:cover}
+.gift-open,.gift-locked{padding:20px 20px 24px;text-align:center}
+.gift-eyebrow{
+  margin:0 0 6px;font-family:var(--font-head);font-weight:700;font-size:.74rem;
+  letter-spacing:.12em;color:var(--gold);
+}
+.gift-to{margin:0 0 12px;font-size:1.5rem;line-height:1.35}
+.gift-to span{color:var(--burgundy)}
+.gift-message{
+  margin:0 auto 14px;max-width:38ch;font-size:1.02rem;line-height:1.9;color:var(--charcoal);
+  white-space:pre-wrap;
+}
+.gift-from{margin:0;font-size:.88rem;color:var(--muted)}
+.gift-date,.gift-together{
+  margin:10px 0 0;font-size:.82rem;color:var(--muted);
+  border-top:1px solid var(--line-soft);padding-top:10px;
+}
+.gift-together{color:var(--burgundy);font-family:var(--font-head);font-weight:700}
+.gift-lead{margin:0 0 14px;font-size:.95rem;color:var(--muted)}
+.gift-lead b{color:var(--charcoal);display:block;margin-top:4px}
+.gift-hint{margin:14px 0 0;font-size:.78rem;color:var(--muted)}
+.gift-countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.gc-cell{
+  background:var(--rose-soft);border:1px solid var(--line-soft);border-radius:14px;
+  padding:12px 4px;display:flex;flex-direction:column;gap:2px;
+}
+.gc-num{font-family:var(--font-latin);font-size:1.35rem;color:var(--burgundy);line-height:1;font-variant-numeric:tabular-nums}
+.gc-unit{font-size:.7rem;color:var(--muted)}
+
+.gift-actions{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px}
+.gift-broken{max-width:520px;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.8}
+.gift-foot{position:relative;z-index:1;text-align:center;padding:8px 18px 22px;color:var(--muted);font-size:.76rem}
+
+/* tone variants */
+.gift-card[data-tone="rose"] .gift-to span{color:#C4658F}
+.gift-card[data-tone="gold"] .gift-to span{color:#B08A4A}
+.gift-card[data-tone="gold"] .gift-eyebrow{color:#B08A4A}
+
+html[data-theme="dark"] .gift-card{background:#1B0C1A}
+html[data-theme="dark"] .gift-message{color:#F4E9F1}
+
+@media (min-width:720px){
+  .gift-main{padding-top:24px}
+  .gift-to{font-size:1.75rem}
+}
+
+/* Stored gift photos */
+.gift-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:22px auto;max-width:720px}.gift-media img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(40,15,30,.12)}

@@ -1,0 +1,166 @@
+/* ==========================================================================
+   LAHZA — hero gift scene: a sealed envelope that breathes, peeks and opens
+   Motion is transform/opacity only; every loop stops under reduced-motion.
+   ========================================================================== */
+.hero-card{display:flex;flex-direction:column;gap:10px;overflow:visible}
+.gift-scene{
+  position:relative;isolation:isolate;
+  aspect-ratio:1/0.84;
+  border-radius:18px;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 50% 12%,rgba(255,252,246,.96),rgba(246,232,226,.9) 58%,rgba(233,214,206,.92) 100%);
+  cursor:pointer;outline:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.gift-scene:focus-visible{box-shadow:0 0 0 3px rgba(197,164,109,.65) inset}
+
+/* warm light that breathes behind the envelope */
+.gift-glow{
+  position:absolute;inset:-12% -6% auto;height:78%;
+  background:radial-gradient(50% 50% at 50% 45%,rgba(233,206,158,.55),rgba(233,206,158,0) 70%);
+  animation:giftGlow 7s ease-in-out infinite;
+  z-index:0;
+}
+@keyframes giftGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.06)}}
+
+/* the envelope */
+.gift-env{
+  position:absolute;inset-inline:13%;inset-block-start:17%;
+  aspect-ratio:1.5/1;
+  transform-style:preserve-3d;perspective:900px;
+  animation:giftFloat 6.5s ease-in-out infinite;
+  z-index:2;
+}
+@keyframes giftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+.env-back,.env-inner,.env-front,.env-flap{position:absolute;inset:0;border-radius:8px}
+.env-back{
+  background:linear-gradient(180deg,#FFFCF7,#F7E9E1);
+  box-shadow:0 22px 38px -18px rgba(74,24,52,.45),0 2px 0 rgba(255,255,255,.7) inset;
+  z-index:1;
+}
+/* the inside of the envelope: hides the letter while the flap is shut */
+.env-inner{
+  background:linear-gradient(180deg,#FBF0E7,#F3DFD4);
+  box-shadow:0 1px 0 rgba(197,164,109,.3) inset;
+  z-index:3;
+}
+/* pocket: two soft side folds drawn with gradients */
+.env-front{
+  background:linear-gradient(180deg,#FFFDF9,#F7E7DD);
+  clip-path:polygon(0 100%,0 16%,50% 66%,100% 16%,100% 100%);
+  box-shadow:0 -1px 0 rgba(197,164,109,.35) inset;
+  z-index:5;
+}
+.env-flap{
+  background:linear-gradient(180deg,#FFFEFB,#F4E2D8);
+  clip-path:polygon(0 0,100% 0,50% 74%);
+  transform-origin:top center;
+  transform:rotateX(0deg);
+  transition:transform .85s cubic-bezier(.22,1,.36,1);
+  z-index:6;
+  box-shadow:0 10px 18px -12px rgba(74,24,52,.5);
+}
+.env-seal{
+  position:absolute;inset-block-start:74%;inset-inline-start:50%;
+  width:clamp(26px,7.4%,40px);aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#8E3A63,#5C1B3B 72%);
+  box-shadow:0 3px 8px rgba(60,14,38,.45),0 0 0 3px rgba(233,206,158,.35);
+  transition:transform .5s var(--ease),opacity .4s var(--ease);
+  z-index:7;
+}
+.env-seal svg{width:58%;height:58%;fill:#E9CE9E}
+
+/* the letter that rises out */
+.env-card{
+  position:absolute;inset-inline:8%;inset-block-start:14%;
+  height:84%;border-radius:6px;
+  background:linear-gradient(180deg,#FFFDFA,#FDF4EC);
+  border:1px solid rgba(197,164,109,.35);
+  box-shadow:0 10px 24px -14px rgba(74,24,52,.4);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;
+  padding:9% 12px 10px;text-align:center;
+  transform:translateY(6%) scale(.98);
+  transition:transform .85s cubic-bezier(.22,1,.36,1),box-shadow .5s var(--ease);
+  z-index:2;
+}
+.env-card-latin{font-family:var(--font-latin);letter-spacing:.22em;font-size:.56rem;color:var(--gold)}
+.env-card-name{font-family:var(--font-head);font-weight:800;font-size:clamp(1rem,2.8vw,1.3rem);color:var(--burgundy)}
+.env-card-line{font-size:clamp(.76rem,2.1vw,.92rem);color:#6B4553;line-height:1.6;max-width:17ch}
+.env-card-sign{font-size:.68rem;color:var(--gold);margin-top:2px}
+
+/* open state */
+.gift-scene.is-open .env-flap{transform:rotateX(-168deg);z-index:1}
+.gift-scene.is-open .env-card{z-index:4}
+.gift-scene.is-open .env-seal{transform:translate(-50%,-50%) scale(.35) rotate(28deg);opacity:0}
+.gift-scene.is-open .env-card{
+  transform:translateY(-60%) scale(1.08);
+  box-shadow:0 26px 40px -20px rgba(74,24,52,.5);
+}
+.gift-scene.is-open .gift-env{animation-play-state:paused}
+
+/* idle peek: the flap lifts a little on its own */
+.gift-scene.is-peek .env-flap{transform:rotateX(-26deg)}
+.gift-scene.is-peek .env-card{transform:translateY(-16%) scale(1.01)}
+
+/* sparks */
+.gift-sparks{position:absolute;inset:0;z-index:3;pointer-events:none}
+.gift-sparks i{
+  position:absolute;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,#FFF6DE,#E9CE9E);
+  opacity:0;box-shadow:0 0 8px rgba(233,206,158,.9);
+  animation:sparkRise 5.4s linear infinite;
+}
+.gift-sparks i:nth-child(1){inset-inline-start:22%;inset-block-start:64%;animation-delay:.2s}
+.gift-sparks i:nth-child(2){inset-inline-start:38%;inset-block-start:70%;animation-delay:1.5s}
+.gift-sparks i:nth-child(3){inset-inline-start:56%;inset-block-start:66%;animation-delay:2.6s}
+.gift-sparks i:nth-child(4){inset-inline-start:70%;inset-block-start:72%;animation-delay:3.4s}
+.gift-sparks i:nth-child(5){inset-inline-start:30%;inset-block-start:78%;animation-delay:4.2s}
+.gift-sparks i:nth-child(6){inset-inline-start:64%;inset-block-start:80%;animation-delay:.9s}
+@keyframes sparkRise{
+  0%{opacity:0;transform:translateY(6px) scale(.6)}
+  12%{opacity:.95}
+  70%{opacity:.5}
+  100%{opacity:0;transform:translateY(-64px) scale(1.05)}
+}
+.gift-scene.is-open .gift-sparks i{animation-duration:2.6s}
+
+.gift-hint{
+  position:absolute;inset-block-start:14px;inset-inline-end:14px;z-index:7;
+  font-size:.68rem;font-weight:700;color:var(--burgundy);
+  background:rgba(255,253,249,.86);border:1px solid rgba(197,164,109,.4);
+  border-radius:999px;padding:5px 10px;
+  transition:opacity .3s var(--ease);
+}
+.gift-scene.is-open .gift-hint{opacity:0}
+.hero-card-badge{z-index:7}
+
+/* the demo CTA sits under the scene */
+.hero-card .hero-play{position:static;margin:14px 0 2px;width:100%;justify-content:center}
+.hero-card{padding-bottom:14px}
+
+@media (prefers-reduced-motion:reduce){
+  .gift-glow,.gift-env,.gift-sparks i{animation:none}
+  .env-flap,.env-card,.env-seal{transition:none}
+}
+
+@media (max-width:560px){
+  .hero-card-badge{display:none}
+  .gift-hint{font-size:.62rem;padding:4px 9px}
+  .env-card{padding-top:12%}
+  .env-card-line{max-width:15ch}
+}
+
+/* ---------- phones: the same scene as a still picture, no 3D, no loops ---------- */
+.hero-still{display:none}
+.hero-scene-img{display:none}
+@media (max-width:900px){
+  .hero-still{display:block;position:relative}
+  .hero-scene-img{display:block;width:100%;height:auto;border-radius:22px;
+    box-shadow:0 26px 60px -34px rgba(43,16,38,.8)}
+  .hero-card .gift-scene{display:none}
+  /* the play button sits under the still, full width, instead of floating over a scene */
+  .hero-card .hero-play{position:static;transform:none !important;width:100%;margin-top:12px;justify-content:center}
+}

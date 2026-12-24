@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+  <defs>
+    <radialGradient id="moon" cx="36%" cy="34%" r="72%">
+      <stop offset="0" stop-color="#FFFDF4"/><stop offset=".45" stop-color="#F8EBC6"/>
+      <stop offset=".8" stop-color="#EBD29C"/><stop offset="1" stop-color="#D3B578"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F4E3BC" stop-opacity=".42"/>
+      <stop offset=".55" stop-color="#F4E3BC" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#F4E3BC" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="crescent"><path d="M80 16a46 46 0 1 0 0 88 57 57 0 0 1 0-88z"/></clipPath>
+  </defs>
+  <circle cx="60" cy="60" r="59" fill="url(#halo)"/>
+  <path d="M80 16a46 46 0 1 0 0 88 57 57 0 0 1 0-88z" fill="url(#moon)"/>
+  <g clip-path="url(#crescent)">
+    <g fill="#D9BE86" opacity=".5"><circle cx="38" cy="42" r="7"/><circle cx="30" cy="66" r="5"/><circle cx="46" cy="82" r="6"/><circle cx="52" cy="30" r="3.6"/><circle cx="34" cy="90" r="3.4"/></g>
+    <g fill="#FFFDF4" opacity=".55"><circle cx="36" cy="40" r="5.4"/><circle cx="44" cy="80" r="4.4"/></g>
+    <path d="M80 16a57 57 0 0 0 0 88 46 46 0 0 1 0-88z" fill="#B98F4E" opacity=".16"/>
+  </g>
+  <path d="M80 16a46 46 0 1 0 0 88" fill="none" stroke="#FFF6DC" stroke-opacity=".65" stroke-width="1.4"/>
+  <path d="M96 34c.9 5 2.6 7 7.2 7.8-4.6.8-6.3 2.8-7.2 7.8-.9-5-2.6-7-7.2-7.8 4.6-.8 6.3-2.8 7.2-7.8z" fill="#FFF3D4"/>
+  <circle cx="104" cy="66" r="1.7" fill="#FFF3D4" opacity=".85"/>
+</svg>

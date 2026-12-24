@@ -1,0 +1,21 @@
+لحظة — قائمة التحقق السريعة
+[ ] إنشاء حساب Cloudflare وتأكيد البريد
+[ ] عمل نسخة احتياطية من GitHub
+[ ] إنشاء فرع cloudflare-backend
+[ ] نسخ محتويات lahza-site إلى جذر المستودع على الفرع الجديد
+[ ] دفع التغييرات إلى GitHub
+[ ] ربط المستودع بـ Cloudflare Pages
+[ ] Production branch = cloudflare-backend
+[ ] Build command = exit 0
+[ ] Build output directory = .
+[ ] إنشاء D1 باسم lahza-production
+[ ] تنفيذ migrations/0001_initial.sql مرة واحدة
+[ ] إنشاء R2 bucket باسم lahza-media
+[ ] ربط D1 بالمتغير DB
+[ ] ربط R2 بالمتغير MEDIA
+[ ] إضافة ADMIN_TOKEN كـ Secret
+[ ] إعادة النشر
+[ ] اختبار /api/health
+[ ] اختبار إنشاء هدية وصورة ورابط عام
+[ ] اختبار /admin/ والوصول غير المصرح به
+[ ] عدم تغيير DNS أو إيقاف GitHub Pages قبل نجاح الاختبارات
