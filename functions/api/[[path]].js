@@ -1,6 +1,6 @@
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 const MAX_BODY = 64 * 1024;
-const MAX_IMAGE = 5 * 1024 * 1024;
+const MAX_IMAGE = 1900000; // D1 max blob value is 2,000,000 bytes
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 
 function json(data, status = 200, extra = {}) {
@@ -56,7 +56,7 @@ export async function onRequest(context) {
   const path = url.pathname.replace(/^\/api\/?/, "");
   const cors = corsHeaders(request);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-  if (!env.DB || !env.MEDIA) return json({ error: "BACKEND_NOT_CONFIGURED", message: "Database or media storage binding is missing." }, 503, cors);
+  if (!env.DB) return json({ error: "BACKEND_NOT_CONFIGURED", message: "Database binding is missing." }, 503, cors);
 
   try {
     if (path === "health" && request.method === "GET") {
@@ -91,8 +91,6 @@ export async function onRequest(context) {
     if (giftDelete && request.method === "DELETE") {
       const giftId = giftDelete[1];
       if (!(await requireOwner(request, env, giftId))) return json({ error: "UNAUTHORIZED" }, 401, cors);
-      const objects = await env.DB.prepare("SELECT object_key FROM gift_media WHERE gift_id = ?").bind(giftId).all();
-      for (const item of (objects.results || [])) await env.MEDIA.delete(item.object_key);
       await env.DB.prepare("DELETE FROM gifts WHERE id = ?").bind(giftId).run();
       return json({ deleted: true }, 200, cors);
     }
@@ -109,17 +107,17 @@ export async function onRequest(context) {
       const added = [];
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-        if (!ALLOWED_TYPES.has(file.type) || file.size > MAX_IMAGE || file.size < 1) return json({ error: "INVALID_IMAGE", message: "Only JPEG, PNG, WebP or GIF images up to 5 MB are accepted." }, 400, cors);
-        const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+        if (!ALLOWED_TYPES.has(file.type) || file.size > MAX_IMAGE || file.size < 1) return json({ error: "INVALID_IMAGE", message: "Only JPEG, PNG, WebP or GIF images up to 1.9 MB are accepted." }, 400, cors);
+        const buffer = await file.arrayBuffer();
+        const head = new Uint8Array(buffer.slice(0, 12));
         const valid = (file.type === "image/jpeg" && head[0] === 255 && head[1] === 216) ||
           (file.type === "image/png" && head.slice(0, 8).join(",") === "137,80,78,71,13,10,26,10") ||
           (file.type === "image/gif" && String.fromCharCode(...head.slice(0, 3)) === "GIF") ||
           (file.type === "image/webp" && String.fromCharCode(...head.slice(0, 4)) === "RIFF" && String.fromCharCode(...head.slice(8, 12)) === "WEBP");
         if (!valid) return json({ error: "FILE_SIGNATURE_MISMATCH" }, 400, cors);
         const mediaId = randomToken(15), key = `${giftId}/${mediaId}`;
-        await env.MEDIA.put(key, file.stream(), { httpMetadata: { contentType: file.type, cacheControl: "public, max-age=31536000, immutable" } });
-        await env.DB.prepare("INSERT INTO gift_media (id, gift_id, object_key, mime_type, byte_size, sort_order, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
-          .bind(mediaId, giftId, key, file.type, file.size, (existing?.count || 0) + i, new Date().toISOString()).run();
+        await env.DB.prepare("INSERT INTO gift_media (id, gift_id, object_key, mime_type, byte_size, sort_order, created_at, data) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+          .bind(mediaId, giftId, key, file.type, file.size, (existing?.count || 0) + i, new Date().toISOString(), new Uint8Array(buffer)).run();
         added.push({ id: mediaId, url: `/api/media/${mediaId}` });
       }
       return json({ uploaded: added }, 201, cors);
@@ -127,14 +125,13 @@ export async function onRequest(context) {
 
     const mediaMatch = path.match(/^media\/([A-Za-z0-9_-]{15,40})$/);
     if (mediaMatch && request.method === "GET") {
-      const row = await env.DB.prepare("SELECT object_key, mime_type FROM gift_media WHERE id = ?").bind(mediaMatch[1]).first();
-      if (!row) return new Response("Not found", { status: 404 });
-      const object = await env.MEDIA.get(row.object_key);
-      if (!object) return new Response("Not found", { status: 404 });
-      const headers = new Headers(); object.writeHttpMetadata(headers);
+      const row = await env.DB.prepare("SELECT data, mime_type, byte_size FROM gift_media WHERE id = ?").bind(mediaMatch[1]).first();
+      if (!row || !row.data) return new Response("Not found", { status: 404 });
+      const headers = new Headers();
       headers.set("Content-Type", row.mime_type); headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Content-Length", String(row.byte_size));
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
-      return new Response(object.body, { headers });
+      return new Response(row.data, { headers });
     }
 
     if (path === "admin/orders" && request.method === "GET") {
