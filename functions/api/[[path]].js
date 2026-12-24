@@ -1,4 +1,4 @@
-const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "Cache-Control": "no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "content-security-policy": "default-src 'none'; sandbox" };
 const MAX_BODY = 64 * 1024;
 const MAX_IMAGE = 1900000; // D1 max blob value is 2,000,000 bytes
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
@@ -17,7 +17,7 @@ function corsHeaders(request) {
   const origin = request.headers.get("Origin");
   const allowed = request.headers.get("Host");
   const headers = { "Vary": "Origin", "Access-Control-Allow-Methods": "GET,POST,PATCH,DELETE,OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization" };
-  if (origin && allowed && new URL(origin).host === allowed) headers["Access-Control-Allow-Origin"] = origin;
+  try { if (origin && allowed && new URL(origin).host === allowed) headers["Access-Control-Allow-Origin"] = origin; } catch {}
   return headers;
 }
 async function readJson(request) {
@@ -25,7 +25,7 @@ async function readJson(request) {
   if (length > MAX_BODY) throw new Error("BODY_TOO_LARGE");
   const text = await request.text();
   if (new TextEncoder().encode(text).length > MAX_BODY) throw new Error("BODY_TOO_LARGE");
-  return JSON.parse(text);
+  try { return JSON.parse(text); } catch { throw new Error("INVALID_JSON"); }
 }
 async function rateLimit(db, key, limit = 12, windowSeconds = 3600) {
   const now = Math.floor(Date.now() / 1000), bucket = Math.floor(now / windowSeconds);
@@ -47,7 +47,17 @@ async function requireAdmin(request, env) {
   const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   if (!env.ADMIN_TOKEN || !token) return false;
   const a = await sha256(token), b = await sha256(env.ADMIN_TOKEN);
-  return a === b;
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return diff === 0;
+}
+
+async function cleanupExpired(db) {
+  const cutoff = new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString();
+  const old = "SELECT id FROM gifts WHERE created_at < ? AND id NOT IN (SELECT gift_id FROM orders WHERE status != 'cancelled')";
+  await db.prepare(`DELETE FROM orders WHERE status = 'cancelled' AND gift_id IN (${old})`).bind(cutoff).run();
+  await db.prepare(`DELETE FROM gift_media WHERE gift_id IN (${old})`).bind(cutoff).run();
+  await db.prepare(`DELETE FROM gifts WHERE id IN (${old})`).bind(cutoff).run();
 }
 
 export async function onRequest(context) {
@@ -65,6 +75,7 @@ export async function onRequest(context) {
     }
 
     if (path === "gifts" && request.method === "POST") {
+      if (context.waitUntil && Math.random() < 0.1) context.waitUntil(cleanupExpired(env.DB).catch(() => {}));
       if (!(await rateLimit(env.DB, `gift:${getClientKey(request)}`, 8, 3600))) return json({ error: "RATE_LIMITED" }, 429, cors);
       const input = await readJson(request);
       const gift = {
@@ -84,7 +95,7 @@ export async function onRequest(context) {
       const row = await env.DB.prepare("SELECT id, payload_json, created_at FROM gifts WHERE id = ? AND status = 'active'").bind(giftMatch[1]).first();
       if (!row) return json({ error: "NOT_FOUND" }, 404, cors);
       const media = await env.DB.prepare("SELECT id, mime_type FROM gift_media WHERE gift_id = ? ORDER BY sort_order ASC").bind(row.id).all();
-      return json({ gift: JSON.parse(row.payload_json), media: (media.results || []).map(x => ({ url: `/api/media/${x.id}`, type: x.mime_type })) }, 200, { ...cors, "Cache-Control": "public, max-age=60" });
+      return json({ gift: JSON.parse(row.payload_json), media: (media.results || []).map(x => ({ url: `/api/media/${x.id}`, type: x.mime_type })) }, 200, { ...cors, "Cache-Control": "private, max-age=60" });
     }
 
     const giftDelete = path.match(/^gifts\/([A-Za-z0-9_-]{12,40})$/);
@@ -100,6 +111,8 @@ export async function onRequest(context) {
     if (mediaUpload && request.method === "POST") {
       const giftId = mediaUpload[1];
       if (!(await requireOwner(request, env, giftId))) return json({ error: "UNAUTHORIZED" }, 401, cors);
+      if (!(await rateLimit(env.DB, `upload:${getClientKey(request)}`, 20, 3600))) return json({ error: "RATE_LIMITED" }, 429, cors);
+      if (Number(request.headers.get("Content-Length") || 0) > 6 * MAX_IMAGE + 65536) return json({ error: "BODY_TOO_LARGE" }, 413, cors);
       const form = await request.formData();
       const files = form.getAll("files").filter(x => x instanceof File);
       if (!files.length || files.length > 6) return json({ error: "INVALID_FILES", message: "Upload between 1 and 6 images." }, 400, cors);
@@ -131,11 +144,15 @@ export async function onRequest(context) {
       const headers = new Headers();
       headers.set("Content-Type", row.mime_type); headers.set("X-Content-Type-Options", "nosniff");
       headers.set("Content-Length", String(row.byte_size));
-      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      headers.set("Cache-Control", "private, max-age=86400");
+      headers.set("Content-Security-Policy", "default-src 'none'; sandbox");
+      headers.set("Content-Disposition", "inline");
+      headers.set("Referrer-Policy", "no-referrer");
       return new Response(row.data, { headers });
     }
 
     if (path === "admin/orders" && request.method === "GET") {
+      if (!(await rateLimit(env.DB, `admin:${getClientKey(request)}`, 60, 3600))) return json({ error: "RATE_LIMITED" }, 429, cors);
       if (!(await requireAdmin(request, env))) return json({ error: "UNAUTHORIZED" }, 401, cors);
       const rows = await env.DB.prepare(`SELECT o.id, o.gift_id, o.customer_contact, o.status, o.quoted_amount, o.currency, o.created_at, g.payload_json FROM orders o LEFT JOIN gifts g ON g.id = o.gift_id ORDER BY o.created_at DESC LIMIT 200`).all();
       return json({ orders: rows.results || [] }, 200, cors);
@@ -143,6 +160,7 @@ export async function onRequest(context) {
 
     const adminOrderMatch = path.match(/^admin\/orders\/([A-Za-z0-9_-]{6,40})$/);
     if (adminOrderMatch && request.method === "PATCH") {
+      if (!(await rateLimit(env.DB, `admin:${getClientKey(request)}`, 60, 3600))) return json({ error: "RATE_LIMITED" }, 429, cors);
       if (!(await requireAdmin(request, env))) return json({ error: "UNAUTHORIZED" }, 401, cors);
       const input = await readJson(request);
       const allowed = new Set(["new", "contacted", "in_progress", "completed", "cancelled"]);
@@ -157,6 +175,7 @@ export async function onRequest(context) {
       if (!(await rateLimit(env.DB, `order:${getClientKey(request)}`, 10, 3600))) return json({ error: "RATE_LIMITED" }, 429, cors);
       const input = await readJson(request), giftId = cleanText(input.giftId, 40);
       if (!giftId || !(await env.DB.prepare("SELECT id FROM gifts WHERE id = ? AND status = 'active'").bind(giftId).first())) return json({ error: "GIFT_NOT_FOUND" }, 404, cors);
+      if (!(await requireOwner(request, env, giftId))) return json({ error: "UNAUTHORIZED" }, 401, cors);
       const now = new Date().toISOString();
       const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       let id = "";
@@ -179,7 +198,8 @@ export async function onRequest(context) {
 
     return json({ error: "NOT_FOUND" }, 404, cors);
   } catch (error) {
-    const code = error?.message === "BODY_TOO_LARGE" ? 413 : 500;
-    return json({ error: code === 413 ? "BODY_TOO_LARGE" : "INTERNAL_ERROR" }, code, cors);
+    if (error?.message === "BODY_TOO_LARGE") return json({ error: "BODY_TOO_LARGE" }, 413, cors);
+    if (error?.message === "INVALID_JSON") return json({ error: "INVALID_JSON" }, 400, cors);
+    return json({ error: "INTERNAL_ERROR" }, 500, cors);
   }
 }
